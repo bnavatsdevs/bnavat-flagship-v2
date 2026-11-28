@@ -33,11 +33,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/base.css" />
-  <link rel="stylesheet" href="./styles/layout.css" />
-  <link rel="stylesheet" href="./styles/components.css" />
-  <link rel="stylesheet" href="./styles/overlays.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body data-theme="obsidian">
   <!-- 0% -> 100% Telemetry Preloader -->
@@ -340,89 +336,4 @@
                 <label for="sow-budget" class="mono">ESTIMATED BUDGET</label>
                 <select id="sow-budget" name="budget">
                   <option value="INR 50,000 – 1,50,000">INR 50,000 – 1,50,000</option>
-                  <option value="INR 1,50,000 – 3,50,000">INR 1,50,000 – 3,50,000</option>
-                  <option value="INR 3,50,000+ / Custom">INR 3,50,000+ / Custom</option>
-                  <option value="International (USD $1,500+)">International (USD $1,500+)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="sow-objective" class="mono">PROJECT OBJECTIVE &amp; TIMELINE</label>
-              <textarea
-                id="sow-objective"
-                name="objective"
-                rows="4"
-                placeholder="Outline target architecture, key workflows, performance constraints, and desired launch window..."
-                required
-              ></textarea>
-            </div>
-
-            <div class="sow-actions">
-              <button type="submit" class="btn btn--primary magnetic-btn" data-magnetic id="sow-generate-btn">
-                COMPILE SOW BRIEF
-              </button>
-              <button type="button" class="btn btn--glass" id="sow-copy-btn">
-                COPY BRIEF
-              </button>
-              <a href="mailto:bnavatbuilds@gmail.com" class="btn btn--ghost" id="sow-email-btn">
-                SEND VIA EMAIL
-              </a>
-              <a
-                href="https://whatsapp.com/channel/0029VbDblft0LKZFiQdXV83b"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--ghost"
-                id="sow-whatsapp-btn"
-              >
-                WHATSAPP DISPATCH
-              </a>
-            </div>
-
-            <div class="field sow-output-wrap">
-              <label for="sow-output" class="mono">GENERATED STATEMENT OF WORK SUMMARY</label>
-              <textarea id="sow-output" class="mono sow-output" rows="8" readonly></textarea>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER & LEGAL GOVERNANCE -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <div class="brand-lockup">
-            <svg
-              class="brand-lockup__badge"
-              viewBox="0 0 64 64"
-              width="28"
-              height="28"
-              role="img"
-              aria-label="BNAVAT Badge"
-            >
-              <rect width="64" height="64" rx="8" fill="#121212" stroke="#FF6A1A" stroke-width="1.5" />
-              <path d="M18 13h16.5c8.2 0 13.5 4.8 13.5 11.6 0 4.8-2.6 8.5-6.9 10.3 4.8 1.6 7.9 5.5 7.9 10.9 0 7.2-5.8 11.7-14.5 11.7H18V13zm9 7.8v9.8h6.4c3.4 0 5.6-1.8 5.6-4.9s-2.2-4.9-5.6-4.9H27zm0 17.6v11.8h7c3.9 0 6.3-2.1 6.3-5.9s-2.4-5.9-6.3-5.9h-7z" fill="#F4F3EE" />
-              <circle cx="48" cy="48" r="4.5" fill="#FF6A1A" />
-            </svg>
-            <span class="brand-lockup__wordmark">BNAVAT</span>
-          </div>
-          <p class="footer-tagline mono">
-            DIGITAL ARCHITECTURE. WEB ENGINEERING. INTERFACE SYSTEMS.
-          </p>
-        </div>
-
-        <div class="legal-links mono" aria-label="Legal Documents">
-          <button type="button" class="legal-trigger" data-legal-doc="privacy">Privacy Policy</button>
-          <button type="button" class="legal-trigger" data-legal-doc="terms">Terms &amp; Conditions</button>
-          <button type="button" class="legal-trigger" data-legal-doc="ip">Intellectual Property Assignment</button>
-          <button type="button" class="legal-trigger" data-legal-doc="cookies">Cookie Policy &amp; Preferences</button>
-        </div>
-      </div>
-
-      <div id="entity-disclosure-box" class="entity-disclosure mono"></div>
-
-      <div class="footer-bottom mono">
-        <span>© 202
+                  <option value="INR 1,50,000 – 3,50,000">INR 1,50,00
