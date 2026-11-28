@@ -1,1 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BNAVAT | Digital Architecture &amp; Web Engineering Studio</title>
+  <meta
+    name="description"
+    content="High-performance websites, scalable web applications and digital systems—engineered with precision, designed with intent, and built to move businesses forward."
+  />
+  <meta property="og:title" content="BNAVAT | Digital Architecture &amp; Web Engineering Studio" />
+  <meta
+    property="og:description"
+    content="High-performance websites, scalable web applications and digital systems—engineered with precision, designed with intent, and built to move businesses forward."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#111214" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111214'/%3E%3Cpath d='M18 12h16c8.5 0 14 5 14 12 0 5-2.8 8.8-7.2 10.6C45.8 36.5 49 40.5 49 46c0 7.4-6 12-15 12H18V12zm9 8v10h6.5c3.5 0 5.8-1.9 5.8-5s-2.3-5-5.8-5H27zm0 18v12h7c4 0 6.5-2.2 6.5-6s-2.5-6-6.5-6h-7z' fill='%23F4F3EE'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23FF6A1A'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+  <link rel="stylesheet" href="./styles/overlays.css" />
+</head>
+<body data-theme="obsidian">
+  <!-- 0% -> 100% Telemetry Preloader -->
+  <div id="preloader" class="preloader" aria-live="polite" role="status">
+    <div class="preloader__inner">
+      <div class="preloader__top mono">
+        <span>BNAVAT // SPATIAL BOOT</span>
+        <span id="preloader-status">INITIALIZING SUBSYSTEMS</span>
+      </div>
+      <div class="preloader__meter" aria-hidden="true">
+        <div id="preloader-fill" class="preloader__fill"></div>
+      </div>
+      <div class="preloader__bottom mono">
+        <span id="preloader-percent">0%</span>
+        <span id="preloader-tier">TIER: CALIBRATING</span>
+      </div>
+    </div>
+  </div>
 
+  <!-- Fixed 3D WebGL Spatial Architecture Canvas -->
+  <div id="webgl-stage" class="webgl-stage" aria-hidden="true">
+    <canvas id="spatial-canvas"></canvas>
+    <div id="webgl-fallback" class="webgl-fallback" hidden>
+      <div class="webgl-fallback__card">
+        <span class="mono tag-signal">SPATIAL FALLBACK // HARDWARE CONTEXT PAUSED</span>
+        <p id="webgl-fallback-reason">
+          WebGL rendering context is unavailable or was lost. Architectural telemetry and interactive systems remain fully operational.
+        </p>
+        <button id="webgl-restore-btn" type="button" class="btn btn--ghost mono">
+          RE-INITIALIZE CONTEXT
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#top" class="brand-lockup" aria-label="BNAVAT Home">
+        <img
+          src="./assets/bnavat-badge.png"
+          alt="BNAVAT Emblem"
+          class="brand-lockup__badge"
+          width="32"
+          height="32"
+        />
+        <span class="brand-lockup__wordmark">BNAVAT</span>
+      </a>
+
+      <nav class="topnav mono" aria-label="Primary Navigation">
+        <a href="#manifesto" data-nav-section="manifesto">01 MANIFESTO</a>
+        <a href="#capabilities" data-nav-section="capabilities">02 CAPABILITIES</a>
+        <a href="#standard" data-nav-section="standard">03 STANDARD</a>
+        <a href="#protocol" data-nav-section="protocol">04 PROTOCOL</a>
+        <a href="#benchmarks" data-nav-section="benchmarks">05 BENCHMARKS</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a href="#contact" class="btn btn--primary btn--sm magnetic-btn" data-magnetic>
+          START SOW
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-main">
+    <!-- HERO -->
+    <section id="hero" class="section hero-section" data-scene-section="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p id="hero-eyebrow" class="eyebrow mono"></p>
+          <h1 id="hero-headline" class="hero-title"></h1>
+          <p id="hero-subcopy" class="hero-subcopy"></p>
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn btn--primary magnetic-btn" data-magnetic id="hero-primary-cta">
+              INITIATE PROJECT BRIEF
+            </a>
+            <a href="#capabilities" class="btn btn--glass magnetic-btn" data-magnetic>
+              EXPLORE ARCHITECTURE
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry glass-panel" aria-label="Live System Telemetry">
+          <div class="panel-header mono">
+            <span>TELEMETRY // SPATIAL TOPOLOGY</span>
+            <span class="status-dot"><i aria-hidden="true"></i>ACTIVE</span>
+          </div>
+          <dl id="hero-telemetry-list" class="telemetry-list mono"></dl>
+          <div class="hero-telemetry__foot mono">
+            <span>RENDER MODE</span>
+            <span id="telemetry-quality-label">AUTO</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 // MANIFESTO -->
+    <section id="manifesto" class="section" data-scene-section="manifesto">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono">01 // MANIFESTO</span>
+          <h2 id="manifesto-heading" class="section-title"></h2>
+        </div>
+
+        <div class="manifesto-top glass-panel spotlight-card" data-spotlight>
+          <blockquote id="manifesto-philosophy" class="manifesto-lead"></blockquote>
+          <figure class="founder-quote">
+            <blockquote id="founder-quote-text"></blockquote>
+            <figcaption class="mono">— NAMAH &amp; OM, CO-FOUNDERS // BNAVAT</figcaption>
+          </figure>
+        </div>
+
+        <div id="pillars-grid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- 02 // CAPABILITIES & ARCHITECTURAL MATRIX -->
+    <section id="capabilities" class="section" data-scene-section="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono">02 // CAPABILITIES &amp; ARCHITECTURAL MATRIX</span>
+          <h2 id="capabilities-heading" class="section-title"></h2>
+        </div>
+
+        <div class="capabilities-layout">
+          <div class="service-tabs" role="tablist" aria-label="Service Tracks">
+            <button
+              type="button"
+              role="tab"
+              id="tab-srv-01"
+              class="service-tab is-active"
+              data-service-id="SRV-01"
+              aria-selected="true"
+            >
+              <span class="mono service-tab__code">SRV-01</span>
+              <span class="service-tab__name">WEB ENGINEERING</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-srv-02"
+              class="service-tab"
+              data-service-id="SRV-02"
+              aria-selected="false"
+            >
+              <span class="mono service-tab__code">SRV-02</span>
+              <span class="service-tab__name">DIGITAL ARCHITECTURE</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-srv-03"
+              class="service-tab"
+              data-service-id="SRV-03"
+              aria-selected="false"
+            >
+              <span class="mono service-tab__code">SRV-03</span>
+              <span class="service-tab__name">UI/UX SYSTEMS</span>
+            </button>
+          </div>
+
+          <div id="service-detail-panel" class="glass-panel service-detail spotlight-card" data-spotlight role="tabpanel"></div>
+        </div>
+
+        <div class="tech-matrix glass-panel spotlight-card" data-spotlight>
+          <div class="panel-header mono">
+            <span>PRODUCTION TECHNOLOGY MATRIX</span>
+            <span>DETERMINISTIC STACK SELECTION</span>
+          </div>
+          <div id="tech-chips" class="tech-chips"></div>
+          <p id="tech-matrix-note" class="tech-matrix__note mono"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // ENGINEERING STANDARD -->
+    <section id="standard" class="section" data-scene-section="standard">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono">03 // ENGINEERING STANDARD</span>
+          <h2 id="standard-heading" class="section-title"></h2>
+        </div>
+
+        <div id="standards-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 04 // EXECUTION PROTOCOL -->
+    <section id="protocol" class="section" data-scene-section="protocol">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono">04 // EXECUTION PROTOCOL</span>
+          <h2 id="protocol-heading" class="section-title"></h2>
+        </div>
+
+        <div class="protocol-shell glass-panel spotlight-card" data-spotlight>
+          <div id="protocol-stepper" class="protocol-stepper" role="tablist" aria-label="Execution Stages"></div>
+          <div id="protocol-detail" class="protocol-detail" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // SELECTED ARCHITECTURES & CAPABILITY BENCHMARKS -->
+    <section id="benchmarks" class="section" data-scene-section="benchmarks">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono">05 // SELECTED ARCHITECTURES &amp; CAPABILITY BENCHMARKS</span>
+          <h2 id="benchmarks-heading" class="section-title"></h2>
+        </div>
+
+        <div id="benchmarks-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- 06 // START A PROJECT -->
+    <section id="contact" class="section" data-scene-section="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index mono">06 // START A PROJECT</span>
+          <h2 id="contact-heading" class="section-title"></h2>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-aside glass-panel spotlight-card" data-spotlight>
+            <p id="contact-subcopy" class="contact-subcopy"></p>
+
+            <div class="contact-meta mono">
+              <div class="contact-meta__row">
+                <span>DIRECT DISPATCH</span>
+                <a href="mailto:bnavatbuilds@gmail.com" id="contact-email-link">bnavatbuilds@gmail.com</a>
+              </div>
+              <div class="contact-meta__row">
+                <span>STUDIO INBOX</span>
+                <span>bnavatdevs@gmail.com</span>
+              </div>
+            </div>
+
+            <div class="channels-block">
+              <span class="mono channels-block__label">VERIFIED CHANNELS</span>
+              <div id="channels-list" class="channels-list"></div>
+            </div>
+
+            <div class="brand-assets-preview">
+              <img src="./assets/bnavat-mark-light.png" alt="BNAVAT Light Mark" class="asset-thumb" />
+              <img src="./assets/bnavat-mark-dark.png" alt="BNAVAT Dark Mark" class="asset-thumb" />
+            </div>
+          </div>
+
+          <form id="sow-form" class="glass-panel sow-form spotlight-card" data-spotlight novalidate>
+            <div class="panel-header mono">
+              <span>PROJECT SCOPE &amp; SOW BRIEF BUILDER</span>
+              <span>STRUCTURED INTAKE</span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="sow-name" class="mono">NAME / VENTURE</label>
+                <input id="sow-name" name="name" type="text" placeholder="e.g., Aryan Mehta / Kinetix Labs" required />
+              </div>
+              <div class="field">
+                <label for="sow-email" class="mono">OFFICIAL EMAIL</label>
+                <input id="sow-email" name="email" type="email" placeholder="founder@company.com" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="sow-capability" class="mono">PRIMARY CAPABILITY</label>
+                <select id="sow-capability" name="capability">
+                  <option value="SRV-01 // WEB ENGINEERING">SRV-01 // WEB ENGINEERING</option>
+                  <option value="SRV-02 // DIGITAL ARCHITECTURE">SRV-02 // DIGITAL ARCHITECTURE</option>
+                  <option value="SRV-03 // UI/UX SYSTEMS">SRV-03 // UI/UX SYSTEMS</option>
+                  <option value="FULL STACK + 3D FLAGSHIP SYSTEM">FULL STACK + 3D FLAGSHIP SYSTEM</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sow-budget" class="mono">ESTIMATED BUDGET</label>
+                <select id="sow-budget" name="budget">
+                  <option value="INR 50,000 – 1,50,000">INR 50,000 – 1,50,000</option>
+                  <option value="INR 1,50,000 – 3,50,000">INR 1,50,000 – 3,50,000</option>
+                  <option value="INR 3,50,000+ / Custom">INR 3,50,000+ / Custom</option>
+                  <option value="International (USD $1,500+)">International (USD $1,500+)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sow-objective" class="mono">PROJECT OBJECTIVE &amp; TIMELINE</label>
+              <textarea
+                id="sow-objective"
+                name="objective"
+                rows="4"
+                placeholder="Outline target architecture, key workflows, performance constraints, and desired launch window..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="sow-actions">
+              <button type="submit" class="btn btn--primary magnetic-btn" data-magnetic id="sow-generate-btn">
+                COMPILE SOW BRIEF
+              </button>
+              <button type="button" class="btn btn--glass" id="sow-copy-btn">
+                COPY BRIEF
+              </button>
+              <a href="mailto:bnavatbuilds@gmail.com" class="btn btn--ghost" id="sow-email-btn">
+                SEND VIA EMAIL
+              </a>
+              <a
+                href="https://whatsapp.com/channel/0029VbDblft0LKZFiQdXV83b"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--ghost"
+                id="sow-whatsapp-btn"
+              >
+                WHATSAPP DISPATCH
+              </a>
+            </div>
+
+            <div class="field sow-output-wrap">
+              <label for="sow-output" class="mono">GENERATED STATEMENT OF WORK SUMMARY</label>
+              <textarea id="sow-output" class="mono sow-output" rows="8" readonly></textarea>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER & LEGAL GOVERNANCE -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-lockup">
+            <img
+              src="./assets/bnavat-badge.png"
+              alt="BNAVAT Badge"
+              class="brand-lockup__badge"
+              width="28"
+              height="28"
+            />
+            <span class="brand-lockup__wordmark">BNAVAT</span>
+          </div>
+          <p class="footer-tagline mono">
+            DIGITAL ARCHITECTURE. WEB ENGINEERING. INTERFACE SYSTEMS.
+          </p>
+        </div>
+
+        <div class="legal-links mono" aria-label="Legal Documents">
+          <button type="button" class="legal-trigger" data-legal-doc="privacy">Privacy Policy</button>
+          <button type="button" class="legal-trigger" data-legal-doc="terms">Terms &amp; Conditions</button>
+          <button type="button" class="legal-trigger" data-legal-doc="ip">Intellectual Property Assignment</button>
+          <button type="button" class="legal-trigger" data-legal-doc="cookies">Cookie Policy &amp; Preferences</button>
+        </div>
+      </div>
+
+      <div id="entity-disclosure-box" class="entity-disclosure mono"></div>
+
+      <div class="footer-bottom mono">
+        <span>© 2026 BNAVAT. All rights reserved. — BUILT BY BNAVAT</span>
+        <span id="cookie-status-readout">COOKIES: ESSENTIAL ONLY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal & Cookie Preferences Modal Drawer -->
+  <div
+    id="legal-drawer-backdrop"
+    class="drawer-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legal-drawer-title"
+    hidden
+  >
+    <div class="drawer-panel glass-panel" tabindex="-1">
+      <div class="drawer-header">
+        <div>
+          <span class="mono tag-signal">BNAVAT // GOVERNANCE &amp; LEGAL REPOSITORY</span>
+          <h3 id="legal-drawer-title" class="drawer-title">Legal Documentation</h3>
+        </div>
+        <button type="button" id="legal-close-btn" class="btn btn--ghost mono" aria-label="Close legal reader">
+          CLOSE [ESC]
+        </button>
+      </div>
+
+      <div class="drawer-tabs mono" role="tablist">
+        <button type="button" role="tab" class="drawer-tab" data-legal-tab="privacy">Privacy Policy</button>
+        <button type="button" role="tab" class="drawer-tab" data-legal-tab="terms">Terms &amp; Conditions</button>
+        <button type="button" role="tab" class="drawer-tab" data-legal-tab="ip">IP Assignment</button>
+        <button type="button" role="tab" class="drawer-tab" data-legal-tab="cookies">Cookie Policy</button>
+      </div>
+
+      <div id="legal-drawer-body" class="drawer-body"></div>
+
+      <div class="cookie-pref-box">
+        <div class="cookie-pref-box__copy">
+          <strong class="mono">INTERACTIVE COOKIE PREFERENCES</strong>
+          <p class="mono">
+            Essential technical state (such as cookie preferences and interface session controls) remains active. Toggle optional analytics &amp; telemetry storage below.
+          </p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="cookie-analytics-toggle" />
+          <span class="switch__slider" aria-hidden="true"></span>
+          <span class="switch__label mono" id="cookie-toggle-text">OPTIONAL TELEMETRY: OFF</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
