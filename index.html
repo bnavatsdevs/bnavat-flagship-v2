@@ -77,7 +77,6 @@
   <header class="topbar">
     <div class="container topbar__inner">
       <a href="#top" class="brand-lockup" aria-label="BNAVAT Home">
-        <!-- 1. BNAVAT Emblem (Inline SVG) -->
         <svg
           class="brand-lockup__badge"
           viewBox="0 0 64 64"
@@ -288,7 +287,6 @@
             </div>
 
             <div class="brand-assets-preview">
-              <!-- 2. BNAVAT Light Mark (Inline SVG on Obsidian/Slate Card) -->
               <div class="asset-thumb asset-thumb--dark" aria-label="BNAVAT Light Mark">
                 <svg viewBox="0 0 260 64" width="100%" height="52" role="img" aria-label="BNAVAT Light Mark">
                   <rect x="4" y="10" width="44" height="44" rx="4" fill="#111214" stroke="#5F6872" stroke-width="1.2" />
@@ -299,7 +297,6 @@
                 </svg>
               </div>
 
-              <!-- 3. BNAVAT Dark Mark (Inline SVG on Alabaster Card) -->
               <div class="asset-thumb asset-thumb--light" aria-label="BNAVAT Dark Mark">
                 <svg viewBox="0 0 260 64" width="100%" height="52" role="img" aria-label="BNAVAT Dark Mark">
                   <rect x="4" y="10" width="44" height="44" rx="4" fill="#F4F3EE" stroke="#111214" stroke-width="1.4" />
@@ -398,7 +395,6 @@
       <div class="footer-top">
         <div class="footer-brand">
           <div class="brand-lockup">
-            <!-- 4. BNAVAT Badge (Inline SVG) -->
             <svg
               class="brand-lockup__badge"
               viewBox="0 0 64 64"
@@ -429,137 +425,4 @@
       <div id="entity-disclosure-box" class="entity-disclosure mono"></div>
 
       <div class="footer-bottom mono">
-        <span>© 2026 BNAVAT. All rights reserved. — BUILT BY BNAVAT</span>
-        <span id="cookie-status-readout">COOKIES: ESSENTIAL ONLY</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Legal & Cookie Preferences Modal Drawer -->
-  <div
-    id="legal-drawer-backdrop"
-    class="drawer-backdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="legal-drawer-title"
-    hidden
-  >
-    <div class="drawer-panel glass-panel" tabindex="-1">
-      <div class="drawer-header">
-        <div>
-          <span class="mono tag-signal">BNAVAT // GOVERNANCE &amp; LEGAL REPOSITORY</span>
-          <h3 id="legal-drawer-title" class="drawer-title">Legal Documentation</h3>
-        </div>
-        <button type="button" id="legal-close-btn" class="btn btn--ghost mono" aria-label="Close legal reader">
-          CLOSE [ESC]
-        </button>
-      </div>
-
-      <div class="drawer-tabs mono" role="tablist">
-        <button type="button" role="tab" class="drawer-tab" data-legal-tab="privacy">Privacy Policy</button>
-        <button type="button" role="tab" class="drawer-tab" data-legal-tab="terms">Terms &amp; Conditions</button>
-        <button type="button" role="tab" class="drawer-tab" data-legal-tab="ip">IP Assignment</button>
-        <button type="button" role="tab" class="drawer-tab" data-legal-tab="cookies">Cookie Policy</button>
-      </div>
-
-      <div id="legal-drawer-body" class="drawer-body"></div>
-
-      <div class="cookie-pref-box">
-        <div class="cookie-pref-box__copy">
-          <strong class="mono">INTERACTIVE COOKIE PREFERENCES</strong>
-          <p class="mono">
-            Essential technical state (such as cookie preferences and interface session controls) remains active. Toggle optional analytics &amp; telemetry storage below.
-          </p>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="cookie-analytics-toggle" />
-          <span class="switch__slider" aria-hidden="true"></span>
-          <span class="switch__label mono" id="cookie-toggle-text">OPTIONAL TELEMETRY: OFF</span>
-        </label>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="toast mono" role="status" aria-live="polite" hidden></div>
-
-  <!-- Immediate Boot & Failsafe Guard (Prevents Preloader Lock & Ensures Fallback Hydration <= 1.5s) -->
-  <script>
-    (function () {
-      const fill = document.getElementById('preloader-fill');
-      const pct = document.getElementById('preloader-percent');
-      const status = document.getElementById('preloader-status');
-      const tier = document.getElementById('preloader-tier');
-      const preloader = document.getElementById('preloader');
-
-      if (fill) fill.style.width = '35%';
-      if (pct) pct.textContent = '35%';
-      if (status) status.textContent = 'MOUNTING SHELL';
-      if (tier) tier.textContent = 'TIER: READY';
-
-      const fallbackCopy = {
-        eyebrow: 'DIGITAL ARCHITECTURE. WEB ENGINEERING. INTERFACE SYSTEMS.',
-        headline: 'We engineer what the internet runs on.',
-        subcopy:
-          'High-performance websites, scalable web applications and digital systems—engineered with precision, designed with intent, and built to move businesses forward.',
-        manifestoHeading: 'Less noise. More architecture.',
-        philosophy:
-          'A digital product is only as strong as the system beneath it. We approach every build as an engineered asset: clear structure, deliberate interfaces, maintainable code and performance measured in the real world. We do not add complexity to make a project look advanced. We remove what does not serve the product, strengthen what does, and document the decisions that keep the system reliable.',
-        founderQuote:
-          '“Founded by NAMAH and OM, BNAVAT is built around a simple standard: design with intent, engineer with discipline, and execute with accountability.”',
-        capabilitiesHeading: 'Engineered Systems. Deliberate Interfaces.',
-        standardHeading: 'A build is not finished when it looks finished.',
-        protocolHeading: 'Clear scope. Controlled milestones. No ambiguity.',
-        benchmarksHeading: 'Production Reference Systems.',
-        contactHeading: 'Have a serious build in mind?',
-        contactSubcopy:
-          'Bring the objective. We will help define the system. Every project begins with a structured discovery review and a written Statement of Work.',
-        entityDisclosure:
-          'Entity Disclosure: BNAVAT is currently an unincorporated technology venture. Website visitors should contact bnavatbuilds@gmail.com for business and privacy enquiries. The identity of the contracting party for a project, and the rights and obligations of the parties, will be stated in the relevant signed agreement.',
-      };
-
-      function applyFallbackHydrationIfEmpty() {
-        const setIfEmpty = (id, text) => {
-          const el = document.getElementById(id);
-          if (el && !el.textContent.trim()) el.textContent = text;
-        };
-        setIfEmpty('hero-eyebrow', fallbackCopy.eyebrow);
-        setIfEmpty('hero-headline', fallbackCopy.headline);
-        setIfEmpty('hero-subcopy', fallbackCopy.subcopy);
-        setIfEmpty('manifesto-heading', fallbackCopy.manifestoHeading);
-        setIfEmpty('manifesto-philosophy', fallbackCopy.philosophy);
-        setIfEmpty('founder-quote-text', fallbackCopy.founderQuote);
-        setIfEmpty('capabilities-heading', fallbackCopy.capabilitiesHeading);
-        setIfEmpty('standard-heading', fallbackCopy.standardHeading);
-        setIfEmpty('protocol-heading', fallbackCopy.protocolHeading);
-        setIfEmpty('benchmarks-heading', fallbackCopy.benchmarksHeading);
-        setIfEmpty('contact-heading', fallbackCopy.contactHeading);
-        setIfEmpty('contact-subcopy', fallbackCopy.contactSubcopy);
-        setIfEmpty('entity-disclosure-box', fallbackCopy.entityDisclosure);
-      }
-
-      function dismissPreloaderSafely() {
-        applyFallbackHydrationIfEmpty();
-        if (fill) fill.style.width = '100%';
-        if (pct) pct.textContent = '100%';
-        if (status) status.textContent = 'SYSTEMS READY';
-        if (preloader && !preloader.classList.contains('is-done')) {
-          preloader.classList.add('is-done');
-          window.setTimeout(function () {
-            preloader.hidden = true;
-          }, 300);
-        }
-      }
-
-      window.addEventListener('DOMContentLoaded', function () {
-        if (fill) fill.style.width = '75%';
-        if (pct) pct.textContent = '75%';
-        applyFallbackHydrationIfEmpty();
-      });
-
-      window.setTimeout(dismissPreloaderSafely, 1500);
-    })();
-  </script>
-  <script type="module" src="./src/main.js"></script>
-</body>
-</html>
+        <span>© 202
