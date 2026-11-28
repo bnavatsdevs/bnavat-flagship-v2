@@ -447,24 +447,30 @@ function initSow() {
     'NOTE: Preliminary intake only. Scope, deliverables, fees and timeline are binding only upon a written, signed Statement of Work.',
   ].join('\n');
 
+  const syncEmailHref = (brief) => {
+    const subject = 'BNAVAT SOW Brief — ' + nameEl.value.trim();
+    emailBtn.href = 'mailto:' + SITE.contact.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(brief);
+  };
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!validate()) return;
     out.value = build();
+    syncEmailHref(out.value);
     toast('SOW BRIEF COMPILED');
   });
 
   $('#sow-copy-btn').addEventListener('click', async () => {
     if (!validate()) return;
     out.value = build();
+    syncEmailHref(out.value);
     toast((await copyText(out.value)) ? 'BRIEF COPIED TO CLIPBOARD' : 'COPY BLOCKED — SELECT THE TEXT MANUALLY');
   });
 
   emailBtn.addEventListener('click', (e) => {
     if (!validate()) { e.preventDefault(); return; }
     out.value = build();
-    const subject = 'BNAVAT SOW Brief — ' + nameEl.value.trim();
-    emailBtn.href = 'mailto:' + SITE.contact.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(out.value);
+    syncEmailHref(out.value);
   });
 
   waBtn.addEventListener('click', async (e) => {

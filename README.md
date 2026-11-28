@@ -6,14 +6,16 @@ Zero-build modular Vanilla ES Modules + Three.js (`r169` via ES Importmap) + CSS
 
 ## 3-Step Client / Studio Rebrand & Vercel Deployment SOP
 
-### Step 1 — Customize Brand Identity, Copy & Pricing in `config/site.config.js`
-Open `config/site.config.js` to update brand palette tokens, contact emails (`bnavatbuilds@gmail.com` / `bnavatdevs@gmail.com`), social and WhatsApp links, hero copy, manifesto pillars, `SRV-01`–`SRV-03` capabilities, `01`–`06` delivery protocol stages, `ARC-01`–`ARC-03` reference systems & topology JSON specs, SOW budget tiers, and legal policies without touching component logic.
+### Step 1 — Customize Brand Identity, Copy & Pricing in `main.js`
+Open `main.js` (`SITE` configuration object at the top of the file) to update contact emails (`bnavatbuilds@gmail.com` / `bnavatdevs@gmail.com`), social and WhatsApp links, hero copy, manifesto pillars, `SRV-01`–`SRV-03` capabilities, `01`–`06` delivery protocol stages, `ARC-01`–`ARC-03` reference systems & topology JSON specs, and legal policies without touching rendering logic.
 
-### Step 2 — Swap Visual Assets in `assets/` (Case-Sensitive Paths)
-Replace or update the raster assets inside `assets/` while preserving exact filenames and casing for Linux/Vercel deployment:
-- `assets/bnavat-mark-light.png`
-- `assets/bnavat-mark-dark.png`
-- `assets/bnavat-badge.png`
+### Step 2 — Flat Zero-Build Root Entrypoints
+All runtime files are served directly from the repository root (`Root Directory: ./`, `Application Preset: Other` on Vercel):
+- `index.html` — semantic HTML shell, inline SVG brand marks, and preloader boot controller
+- `styles.css` — design tokens, glassmorphic panels, responsive grids, and drawer/form styles
+- `main.js` — `SITE` content, DOM hydration, interactive tabs/stepper/SOW builder, and WebGL bootstrap
+- `scene.js` — Three.js (`r169`) spatial monolith, gyroscopic octahedron, particles, and adaptive quality tiers
+- `vercel.json` — clean URLs and security headers
 
 ### Step 3 — Push to GitHub & Deploy on Vercel
 1. Push the repository to GitHub (`bnavat-flagship-v2`).
