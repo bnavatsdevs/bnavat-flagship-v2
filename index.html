@@ -2,40 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>BNAVAT | Digital Architecture &amp; Web Engineering Studio</title>
-  <meta
-    name="description"
-    content="High-performance websites, scalable web applications and digital systems—engineered with precision, designed with intent, and built to move businesses forward."
-  />
+  <meta name="description" content="High-performance websites, scalable web applications and digital systems—engineered with precision, designed with intent, and built to move businesses forward." />
   <meta property="og:title" content="BNAVAT | Digital Architecture &amp; Web Engineering Studio" />
-  <meta
-    property="og:description"
-    content="High-performance websites, scalable web applications and digital systems—engineered with precision, designed with intent, and built to move businesses forward."
-  />
+  <meta property="og:description" content="High-performance websites, scalable web applications and digital systems—engineered with precision, designed with intent, and built to move businesses forward." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#111214" />
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111214'/%3E%3Cpath d='M18 12h16c8.5 0 14 5 14 12 0 5-2.8 8.8-7.2 10.6C45.8 36.5 49 40.5 49 46c0 7.4-6 12-15 12H18V12zm9 8v10h6.5c3.5 0 5.8-1.9 5.8-5s-2.3-5-5.8-5H27zm0 18v12h7c4 0 6.5-2.2 6.5-6s-2.5-6-6.5-6h-7z' fill='%23F4F3EE'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23FF6A1A'/%3E%3C/svg%3E"
-  />
+  <meta name="color-scheme" content="dark" />
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111214'/%3E%3Cpath d='M18 12h16c8.5 0 14 5 14 12 0 5-2.8 8.8-7.2 10.6C45.8 36.5 49 40.5 49 46c0 7.4-6 12-15 12H18V12zm9 8v10h6.5c3.5 0 5.8-1.9 5.8-5s-2.3-5-5.8-5H27zm0 18v12h7c4 0 6.5-2.2 6.5-6s-2.5-6-6.5-6h-7z' fill='%23F4F3EE'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23FF6A1A'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body data-theme="obsidian">
+  <noscript><div class="noscript">BNAVAT // JavaScript is required for the interactive systems on this page.</div></noscript>
+
   <!-- 0% -> 100% Telemetry Preloader -->
   <div id="preloader" class="preloader" aria-live="polite" role="status">
     <div class="preloader__inner">
@@ -56,16 +40,12 @@
   <!-- Fixed 3D WebGL Spatial Architecture Canvas -->
   <div id="webgl-stage" class="webgl-stage" aria-hidden="true">
     <canvas id="spatial-canvas"></canvas>
-    <div id="webgl-fallback" class="webgl-fallback" hidden>
-      <div class="webgl-fallback__card">
-        <span class="mono tag-signal">SPATIAL FALLBACK // HARDWARE CONTEXT PAUSED</span>
-        <p id="webgl-fallback-reason">
-          WebGL rendering context is unavailable or was lost. Architectural telemetry and interactive systems remain fully operational.
-        </p>
-        <button id="webgl-restore-btn" type="button" class="btn btn--ghost mono">
-          RE-INITIALIZE CONTEXT
-        </button>
-      </div>
+  </div>
+  <div id="webgl-fallback" class="webgl-fallback" hidden>
+    <div class="webgl-fallback__card">
+      <span class="mono tag-signal">SPATIAL FALLBACK // HARDWARE CONTEXT PAUSED</span>
+      <p id="webgl-fallback-reason">WebGL rendering context is unavailable or was lost. Architectural telemetry and interactive systems remain fully operational.</p>
+      <button id="webgl-restore-btn" type="button" class="btn btn--ghost btn--sm">RE-INITIALIZE CONTEXT</button>
     </div>
   </div>
 
@@ -73,14 +53,7 @@
   <header class="topbar">
     <div class="container topbar__inner">
       <a href="#top" class="brand-lockup" aria-label="BNAVAT Home">
-        <svg
-          class="brand-lockup__badge"
-          viewBox="0 0 64 64"
-          width="32"
-          height="32"
-          role="img"
-          aria-label="BNAVAT Emblem"
-        >
+        <svg class="brand-lockup__badge" viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="BNAVAT Emblem">
           <rect width="64" height="64" rx="8" fill="#121212" stroke="#5F6872" stroke-width="1.5" />
           <path d="M18 13h16.5c8.2 0 13.5 4.8 13.5 11.6 0 4.8-2.6 8.5-6.9 10.3 4.8 1.6 7.9 5.5 7.9 10.9 0 7.2-5.8 11.7-14.5 11.7H18V13zm9 7.8v9.8h6.4c3.4 0 5.6-1.8 5.6-4.9s-2.2-4.9-5.6-4.9H27zm0 17.6v11.8h7c3.9 0 6.3-2.1 6.3-5.9s-2.4-5.9-6.3-5.9h-7z" fill="#F4F3EE" />
           <rect x="44" y="44" width="8" height="8" fill="#FF6A1A" />
@@ -88,7 +61,7 @@
         <span class="brand-lockup__wordmark">BNAVAT</span>
       </a>
 
-      <nav class="topnav mono" aria-label="Primary Navigation">
+      <nav id="primary-nav" class="topnav mono" aria-label="Primary Navigation">
         <a href="#manifesto" data-nav-section="manifesto">01 MANIFESTO</a>
         <a href="#capabilities" data-nav-section="capabilities">02 CAPABILITIES</a>
         <a href="#standard" data-nav-section="standard">03 STANDARD</a>
@@ -97,9 +70,10 @@
       </nav>
 
       <div class="topbar__actions">
-        <a href="#contact" class="btn btn--primary btn--sm magnetic-btn" data-magnetic>
-          START SOW
-        </a>
+        <a href="#contact" class="btn btn--primary btn--sm magnetic-btn" data-magnetic>START SOW</a>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -109,20 +83,16 @@
     <section id="hero" class="section hero-section" data-scene-section="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p id="hero-eyebrow" class="eyebrow mono"></p>
-          <h1 id="hero-headline" class="hero-title"></h1>
-          <p id="hero-subcopy" class="hero-subcopy"></p>
-          <div class="hero-cta-row">
-            <a href="#contact" class="btn btn--primary magnetic-btn" data-magnetic id="hero-primary-cta">
-              INITIATE PROJECT BRIEF
-            </a>
-            <a href="#capabilities" class="btn btn--glass magnetic-btn" data-magnetic>
-              EXPLORE ARCHITECTURE
-            </a>
+          <p id="hero-eyebrow" class="eyebrow mono reveal"></p>
+          <h1 id="hero-headline" class="hero-title reveal" style="--d:.08s"></h1>
+          <p id="hero-subcopy" class="hero-subcopy reveal" style="--d:.16s"></p>
+          <div class="hero-cta-row reveal" style="--d:.24s">
+            <a href="#contact" class="btn btn--primary magnetic-btn" data-magnetic id="hero-primary-cta">INITIATE PROJECT BRIEF</a>
+            <a href="#capabilities" class="btn btn--glass magnetic-btn" data-magnetic>EXPLORE ARCHITECTURE</a>
           </div>
         </div>
 
-        <aside class="hero-telemetry glass-panel" aria-label="Live System Telemetry">
+        <aside class="hero-telemetry glass-panel reveal" style="--d:.3s" aria-label="Live System Telemetry">
           <div class="panel-header mono">
             <span>TELEMETRY // SPATIAL TOPOLOGY</span>
             <span class="status-dot"><i aria-hidden="true"></i>ACTIVE</span>
@@ -139,12 +109,12 @@
     <!-- 01 // MANIFESTO -->
     <section id="manifesto" class="section" data-scene-section="manifesto">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-index mono">01 // MANIFESTO</span>
           <h2 id="manifesto-heading" class="section-title"></h2>
         </div>
 
-        <div class="manifesto-top glass-panel spotlight-card" data-spotlight>
+        <div class="manifesto-top glass-panel spotlight-card reveal" data-spotlight>
           <blockquote id="manifesto-philosophy" class="manifesto-lead"></blockquote>
           <figure class="founder-quote">
             <blockquote id="founder-quote-text"></blockquote>
@@ -159,52 +129,31 @@
     <!-- 02 // CAPABILITIES & ARCHITECTURAL MATRIX -->
     <section id="capabilities" class="section" data-scene-section="capabilities">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-index mono">02 // CAPABILITIES &amp; ARCHITECTURAL MATRIX</span>
           <h2 id="capabilities-heading" class="section-title"></h2>
         </div>
 
-        <div class="capabilities-layout">
+        <div class="capabilities-layout reveal">
           <div class="service-tabs" role="tablist" aria-label="Service Tracks">
-            <button
-              type="button"
-              role="tab"
-              id="tab-srv-01"
-              class="service-tab is-active"
-              data-service-id="SRV-01"
-              aria-selected="true"
-            >
+            <button type="button" role="tab" id="tab-srv-01" class="service-tab is-active" data-service-id="SRV-01" aria-selected="true" aria-controls="service-detail-panel">
               <span class="mono service-tab__code">SRV-01</span>
               <span class="service-tab__name">WEB ENGINEERING</span>
             </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-srv-02"
-              class="service-tab"
-              data-service-id="SRV-02"
-              aria-selected="false"
-            >
+            <button type="button" role="tab" id="tab-srv-02" class="service-tab" data-service-id="SRV-02" aria-selected="false" aria-controls="service-detail-panel">
               <span class="mono service-tab__code">SRV-02</span>
               <span class="service-tab__name">DIGITAL ARCHITECTURE</span>
             </button>
-            <button
-              type="button"
-              role="tab"
-              id="tab-srv-03"
-              class="service-tab"
-              data-service-id="SRV-03"
-              aria-selected="false"
-            >
+            <button type="button" role="tab" id="tab-srv-03" class="service-tab" data-service-id="SRV-03" aria-selected="false" aria-controls="service-detail-panel">
               <span class="mono service-tab__code">SRV-03</span>
               <span class="service-tab__name">UI/UX SYSTEMS</span>
             </button>
           </div>
 
-          <div id="service-detail-panel" class="glass-panel service-detail spotlight-card" data-spotlight role="tabpanel"></div>
+          <div id="service-detail-panel" class="glass-panel service-detail spotlight-card" data-spotlight role="tabpanel" tabindex="0"></div>
         </div>
 
-        <div class="tech-matrix glass-panel spotlight-card" data-spotlight>
+        <div class="tech-matrix glass-panel spotlight-card reveal" data-spotlight>
           <div class="panel-header mono">
             <span>PRODUCTION TECHNOLOGY MATRIX</span>
             <span>DETERMINISTIC STACK SELECTION</span>
@@ -218,11 +167,10 @@
     <!-- 03 // ENGINEERING STANDARD -->
     <section id="standard" class="section" data-scene-section="standard">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-index mono">03 // ENGINEERING STANDARD</span>
           <h2 id="standard-heading" class="section-title"></h2>
         </div>
-
         <div id="standards-grid" class="grid-3"></div>
       </div>
     </section>
@@ -230,14 +178,14 @@
     <!-- 04 // EXECUTION PROTOCOL -->
     <section id="protocol" class="section" data-scene-section="protocol">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-index mono">04 // EXECUTION PROTOCOL</span>
           <h2 id="protocol-heading" class="section-title"></h2>
         </div>
 
-        <div class="protocol-shell glass-panel spotlight-card" data-spotlight>
+        <div class="protocol-shell glass-panel spotlight-card reveal" data-spotlight>
           <div id="protocol-stepper" class="protocol-stepper" role="tablist" aria-label="Execution Stages"></div>
-          <div id="protocol-detail" class="protocol-detail" role="tabpanel"></div>
+          <div id="protocol-detail" class="protocol-detail" role="tabpanel" tabindex="0"></div>
         </div>
       </div>
     </section>
@@ -245,11 +193,10 @@
     <!-- 05 // SELECTED ARCHITECTURES & CAPABILITY BENCHMARKS -->
     <section id="benchmarks" class="section" data-scene-section="benchmarks">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-index mono">05 // SELECTED ARCHITECTURES &amp; CAPABILITY BENCHMARKS</span>
           <h2 id="benchmarks-heading" class="section-title"></h2>
         </div>
-
         <div id="benchmarks-grid" class="grid-3"></div>
       </div>
     </section>
@@ -257,13 +204,13 @@
     <!-- 06 // START A PROJECT -->
     <section id="contact" class="section" data-scene-section="contact">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="section-index mono">06 // START A PROJECT</span>
           <h2 id="contact-heading" class="section-title"></h2>
         </div>
 
         <div class="contact-layout">
-          <div class="contact-aside glass-panel spotlight-card" data-spotlight>
+          <div class="contact-aside glass-panel spotlight-card reveal" data-spotlight>
             <p id="contact-subcopy" class="contact-subcopy"></p>
 
             <div class="contact-meta mono">
@@ -292,7 +239,6 @@
                   <line x1="60" y1="45" x2="244" y2="45" stroke="#5F6872" stroke-width="1" />
                 </svg>
               </div>
-
               <div class="asset-thumb asset-thumb--light" aria-label="BNAVAT Dark Mark">
                 <svg viewBox="0 0 260 64" width="100%" height="52" role="img" aria-label="BNAVAT Dark Mark">
                   <rect x="4" y="10" width="44" height="44" rx="4" fill="#F4F3EE" stroke="#111214" stroke-width="1.4" />
@@ -305,7 +251,7 @@
             </div>
           </div>
 
-          <form id="sow-form" class="glass-panel sow-form spotlight-card" data-spotlight novalidate>
+          <form id="sow-form" class="glass-panel sow-form spotlight-card reveal" data-spotlight novalidate>
             <div class="panel-header mono">
               <span>PROJECT SCOPE &amp; SOW BRIEF BUILDER</span>
               <span>STRUCTURED INTAKE</span>
@@ -314,11 +260,11 @@
             <div class="form-row-2">
               <div class="field">
                 <label for="sow-name" class="mono">NAME / VENTURE</label>
-                <input id="sow-name" name="name" type="text" placeholder="e.g., Aryan Mehta / Kinetix Labs" required />
+                <input id="sow-name" name="name" type="text" placeholder="e.g., Aryan Mehta / Kinetix Labs" autocomplete="name" required />
               </div>
               <div class="field">
                 <label for="sow-email" class="mono">OFFICIAL EMAIL</label>
-                <input id="sow-email" name="email" type="email" placeholder="founder@company.com" required />
+                <input id="sow-email" name="email" type="email" placeholder="founder@company.com" autocomplete="email" required />
               </div>
             </div>
 
@@ -345,39 +291,19 @@
 
             <div class="field">
               <label for="sow-objective" class="mono">PROJECT OBJECTIVE &amp; TIMELINE</label>
-              <textarea
-                id="sow-objective"
-                name="objective"
-                rows="4"
-                placeholder="Outline target architecture, key workflows, performance constraints, and desired launch window..."
-                required
-              ></textarea>
+              <textarea id="sow-objective" name="objective" rows="4" placeholder="Outline target architecture, key workflows, performance constraints, and desired launch window..." required></textarea>
             </div>
 
             <div class="sow-actions">
-              <button type="submit" class="btn btn--primary magnetic-btn" data-magnetic id="sow-generate-btn">
-                COMPILE SOW BRIEF
-              </button>
-              <button type="button" class="btn btn--glass" id="sow-copy-btn">
-                COPY BRIEF
-              </button>
-              <a href="mailto:bnavatbuilds@gmail.com" class="btn btn--ghost" id="sow-email-btn">
-                SEND VIA EMAIL
-              </a>
-              <a
-                href="https://whatsapp.com/channel/0029VbDblft0LKZFiQdXV83b"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--ghost"
-                id="sow-whatsapp-btn"
-              >
-                WHATSAPP DISPATCH
-              </a>
+              <button type="submit" class="btn btn--primary magnetic-btn" data-magnetic id="sow-generate-btn">COMPILE SOW BRIEF</button>
+              <button type="button" class="btn btn--glass" id="sow-copy-btn">COPY BRIEF</button>
+              <a href="mailto:bnavatbuilds@gmail.com" class="btn btn--ghost" id="sow-email-btn">SEND VIA EMAIL</a>
+              <a href="https://whatsapp.com/channel/0029VbDblft0LKZFiQdXV83b" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" id="sow-whatsapp-btn">WHATSAPP DISPATCH</a>
             </div>
 
             <div class="field sow-output-wrap">
               <label for="sow-output" class="mono">GENERATED STATEMENT OF WORK SUMMARY</label>
-              <textarea id="sow-output" class="mono sow-output" rows="8" readonly></textarea>
+              <textarea id="sow-output" class="mono sow-output" rows="8" readonly placeholder="Compile the brief to generate a structured Statement of Work summary…"></textarea>
             </div>
           </form>
         </div>
@@ -391,23 +317,14 @@
       <div class="footer-top">
         <div class="footer-brand">
           <div class="brand-lockup">
-            <svg
-              class="brand-lockup__badge"
-              viewBox="0 0 64 64"
-              width="28"
-              height="28"
-              role="img"
-              aria-label="BNAVAT Badge"
-            >
+            <svg class="brand-lockup__badge" viewBox="0 0 64 64" width="28" height="28" role="img" aria-label="BNAVAT Badge">
               <rect width="64" height="64" rx="8" fill="#121212" stroke="#FF6A1A" stroke-width="1.5" />
               <path d="M18 13h16.5c8.2 0 13.5 4.8 13.5 11.6 0 4.8-2.6 8.5-6.9 10.3 4.8 1.6 7.9 5.5 7.9 10.9 0 7.2-5.8 11.7-14.5 11.7H18V13zm9 7.8v9.8h6.4c3.4 0 5.6-1.8 5.6-4.9s-2.2-4.9-5.6-4.9H27zm0 17.6v11.8h7c3.9 0 6.3-2.1 6.3-5.9s-2.4-5.9-6.3-5.9h-7z" fill="#F4F3EE" />
               <circle cx="48" cy="48" r="4.5" fill="#FF6A1A" />
             </svg>
             <span class="brand-lockup__wordmark">BNAVAT</span>
           </div>
-          <p class="footer-tagline mono">
-            DIGITAL ARCHITECTURE. WEB ENGINEERING. INTERFACE SYSTEMS.
-          </p>
+          <p class="footer-tagline mono">DIGITAL ARCHITECTURE. WEB ENGINEERING. INTERFACE SYSTEMS.</p>
         </div>
 
         <div class="legal-links mono" aria-label="Legal Documents">
@@ -422,32 +339,23 @@
 
       <div class="footer-bottom mono">
         <span>© 2026 BNAVAT. All rights reserved. — BUILT BY BNAVAT</span>
-        <span id="cookie-status-readout">COOKIES: ESSENTIAL ONLY</span>
+        <button type="button" id="cookie-status-readout" class="legal-trigger" data-legal-doc="cookies">COOKIES: ESSENTIAL ONLY</button>
       </div>
     </div>
   </footer>
 
   <!-- Legal & Cookie Preferences Modal Drawer -->
-  <div
-    id="legal-drawer-backdrop"
-    class="drawer-backdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="legal-drawer-title"
-    hidden
-  >
+  <div id="legal-drawer-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-drawer-title" hidden>
     <div class="drawer-panel glass-panel" tabindex="-1">
       <div class="drawer-header">
         <div>
           <span class="mono tag-signal">BNAVAT // GOVERNANCE &amp; LEGAL REPOSITORY</span>
           <h3 id="legal-drawer-title" class="drawer-title">Legal Documentation</h3>
         </div>
-        <button type="button" id="legal-close-btn" class="btn btn--ghost mono" aria-label="Close legal reader">
-          CLOSE [ESC]
-        </button>
+        <button type="button" id="legal-close-btn" class="btn btn--ghost btn--sm" aria-label="Close legal reader">CLOSE [ESC]</button>
       </div>
 
-      <div class="drawer-tabs mono" role="tablist">
+      <div class="drawer-tabs mono" role="tablist" aria-label="Legal documents">
         <button type="button" role="tab" class="drawer-tab" data-legal-tab="privacy">Privacy Policy</button>
         <button type="button" role="tab" class="drawer-tab" data-legal-tab="terms">Terms &amp; Conditions</button>
         <button type="button" role="tab" class="drawer-tab" data-legal-tab="ip">IP Assignment</button>
@@ -459,9 +367,7 @@
       <div class="cookie-pref-box">
         <div class="cookie-pref-box__copy">
           <strong class="mono">INTERACTIVE COOKIE PREFERENCES</strong>
-          <p class="mono">
-            Essential technical state (such as cookie preferences and interface session controls) remains active. Toggle optional analytics &amp; telemetry storage below.
-          </p>
+          <p class="mono">Essential technical state (such as cookie preferences and interface session controls) remains active. Toggle optional analytics &amp; telemetry storage below.</p>
         </div>
         <label class="switch">
           <input type="checkbox" id="cookie-analytics-toggle" />
@@ -475,83 +381,88 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast mono" role="status" aria-live="polite" hidden></div>
 
-  <!-- Immediate Boot & Failsafe Guard -->
+  <!-- Boot controller: owns the preloader, guarantees reveal even if every module fails -->
   <script>
     (function () {
-      const fill = document.getElementById('preloader-fill');
-      const pct = document.getElementById('preloader-percent');
-      const status = document.getElementById('preloader-status');
-      const tier = document.getElementById('preloader-tier');
-      const preloader = document.getElementById('preloader');
+      var $ = function (id) { return document.getElementById(id); };
+      var fill = $('preloader-fill'), pct = $('preloader-percent'), status = $('preloader-status'),
+          tierEl = $('preloader-tier'), pre = $('preloader');
+      var HARD = 3800, t0 = Date.now(), shown = 0, target = 6;
+      var finishing = false, done = false, tierSet = false, iv = 0;
 
-      if (fill) fill.style.width = '35%';
-      if (pct) pct.textContent = '35%';
-      if (status) status.textContent = 'MOUNTING SHELL';
-      if (tier) tier.textContent = 'TIER: READY';
-
-      const fallbackCopy = {
-        eyebrow: 'DIGITAL ARCHITECTURE. WEB ENGINEERING. INTERFACE SYSTEMS.',
-        headline: 'We engineer what the internet runs on.',
-        subcopy:
-          'High-performance websites, scalable web applications and digital systems—engineered with precision, designed with intent, and built to move businesses forward.',
-        manifestoHeading: 'Less noise. More architecture.',
-        philosophy:
-          'A digital product is only as strong as the system beneath it. We approach every build as an engineered asset: clear structure, deliberate interfaces, maintainable code and performance measured in the real world. We do not add complexity to make a project look advanced. We remove what does not serve the product, strengthen what does, and document the decisions that keep the system reliable.',
-        founderQuote:
-          '“Founded by NAMAH and OM, BNAVAT is built around a simple standard: design with intent, engineer with discipline, and execute with accountability.”',
-        capabilitiesHeading: 'Engineered Systems. Deliberate Interfaces.',
-        standardHeading: 'A build is not finished when it looks finished.',
-        protocolHeading: 'Clear scope. Controlled milestones. No ambiguity.',
-        benchmarksHeading: 'Production Reference Systems.',
-        contactHeading: 'Have a serious build in mind?',
-        contactSubcopy:
-          'Bring the objective. We will help define the system. Every project begins with a structured discovery review and a written Statement of Work.',
-        entityDisclosure:
-          'Entity Disclosure: BNAVAT is currently an unincorporated technology venture. Website visitors should contact bnavatbuilds@gmail.com for business and privacy enquiries. The identity of the contracting party for a project, and the rights and obligations of the parties, will be stated in the relevant signed agreement.',
+      var fallbackCopy = {
+        'hero-eyebrow': 'DIGITAL ARCHITECTURE. WEB ENGINEERING. INTERFACE SYSTEMS.',
+        'hero-headline': 'We engineer what the internet runs on.',
+        'hero-subcopy': 'High-performance websites, scalable web applications and digital systems—engineered with precision, designed with intent, and built to move businesses forward.',
+        'manifesto-heading': 'Less noise. More architecture.',
+        'capabilities-heading': 'Engineered Systems. Deliberate Interfaces.',
+        'standard-heading': 'A build is not finished when it looks finished.',
+        'protocol-heading': 'Clear scope. Controlled milestones. No ambiguity.',
+        'benchmarks-heading': 'Production Reference Systems.',
+        'contact-heading': 'Have a serious build in mind?',
+        'entity-disclosure-box': 'Entity Disclosure: BNAVAT is currently an unincorporated technology venture. Website visitors should contact bnavatbuilds@gmail.com for business and privacy enquiries. The identity of the contracting party for a project, and the rights and obligations of the parties, will be stated in the relevant signed agreement.'
       };
 
-      function applyFallbackHydrationIfEmpty() {
-        const setIfEmpty = (id, text) => {
-          const el = document.getElementById(id);
-          if (el && !el.textContent.trim()) el.textContent = text;
-        };
-        setIfEmpty('hero-eyebrow', fallbackCopy.eyebrow);
-        setIfEmpty('hero-headline', fallbackCopy.headline);
-        setIfEmpty('hero-subcopy', fallbackCopy.subcopy);
-        setIfEmpty('manifesto-heading', fallbackCopy.manifestoHeading);
-        setIfEmpty('manifesto-philosophy', fallbackCopy.philosophy);
-        setIfEmpty('founder-quote-text', fallbackCopy.founderQuote);
-        setIfEmpty('capabilities-heading', fallbackCopy.capabilitiesHeading);
-        setIfEmpty('standard-heading', fallbackCopy.standardHeading);
-        setIfEmpty('protocol-heading', fallbackCopy.protocolHeading);
-        setIfEmpty('benchmarks-heading', fallbackCopy.benchmarksHeading);
-        setIfEmpty('contact-heading', fallbackCopy.contactHeading);
-        setIfEmpty('contact-subcopy', fallbackCopy.contactSubcopy);
-        setIfEmpty('entity-disclosure-box', fallbackCopy.entityDisclosure);
+      function staticFallback() {
+        if (window.__BNAVAT_READY) return;
+        Object.keys(fallbackCopy).forEach(function (id) {
+          var el = $(id);
+          if (el && !el.textContent.trim()) el.textContent = fallbackCopy[id];
+        });
+        document.documentElement.classList.add('is-static');
       }
 
-      function dismissPreloaderSafely() {
-        applyFallbackHydrationIfEmpty();
-        if (fill) fill.style.width = '100%';
-        if (pct) pct.textContent = '100%';
+      function paint() {
+        var v = Math.round(shown);
+        if (fill) fill.style.width = v + '%';
+        if (pct) pct.textContent = v + '%';
+      }
+
+      function hide() {
+        if (done) return;
+        done = true;
+        clearInterval(iv);
+        shown = 100; paint();
         if (status) status.textContent = 'SYSTEMS READY';
-        if (preloader && !preloader.classList.contains('is-done')) {
-          preloader.classList.add('is-done');
-          window.setTimeout(function () {
-            preloader.hidden = true;
-          }, 300);
+        if (!tierSet && tierEl) tierEl.textContent = 'TIER: SAFE MODE';
+        staticFallback();
+        document.documentElement.classList.add('is-ready');
+        if (pre) {
+          pre.classList.add('is-done');
+          setTimeout(function () { pre.hidden = true; }, 750);
         }
       }
 
-      window.addEventListener('DOMContentLoaded', function () {
-        if (fill) fill.style.width = '75%';
-        if (pct) pct.textContent = '75%';
-        applyFallbackHydrationIfEmpty();
-      });
+      iv = setInterval(function () {
+        var elapsed = Date.now() - t0;
+        var auto = Math.min(88, (elapsed / HARD) * 88);
+        var tgt = finishing ? 100 : Math.max(target, auto);
+        shown += (tgt - shown) * (finishing ? 0.3 : 0.14);
+        if (elapsed > HARD) finishing = true;
+        if (finishing && shown > 99.2) { hide(); return; }
+        paint();
+      }, 40);
 
-      window.setTimeout(dismissPreloaderSafely, 1500);
+      setTimeout(hide, HARD + 1500);
+
+      window.BNAVAT_BOOT = {
+        set: function (p, label) {
+          if (p > target) target = p;
+          if (label && status && !finishing) status.textContent = label;
+        },
+        tier: function (t) {
+          tierSet = true;
+          if (tierEl && !done) tierEl.textContent = 'TIER: ' + String(t).toUpperCase();
+        },
+        finish: function () { finishing = true; },
+        fail: function (msg) {
+          if (status) status.textContent = msg || 'BOOT FALLBACK';
+          finishing = true;
+          staticFallback();
+        }
+      };
     })();
   </script>
-  <script type="module" src="./main.js"></script>
+  <script type="module" src="./main.js" onerror="window.BNAVAT_BOOT && window.BNAVAT_BOOT.fail('MODULE LOAD FAILED')"></script>
 </body>
 </html>
