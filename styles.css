@@ -138,11 +138,13 @@ h1, h2, h3, .capability-title { word-break: break-word; overflow-wrap: anywhere;
 .btn--glass:hover { background: rgba(244, 243, 238, 0.12); border-color: rgba(244, 243, 238, 0.4); }
 .btn--ghost:hover { border-color: var(--signal); color: var(--signal); }
 .btn--sm { min-height: 38px; padding: 0.5rem 1rem; font-size: 0.7rem; }
+.contact-cta { width: 100%; }
 
 /* ---------- Topbar ---------- */
 .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; margin: 0; padding-top: env(safe-area-inset-top, 0px); background: rgba(17, 18, 20, 0.78); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--hair); }
 .topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--bar-h); }
 .brand-lockup { display: inline-flex; align-items: center; gap: 0.7rem; min-width: 0; }
+.brand-lockup__badge { flex: none; display: block; }
 .brand-lockup__wordmark { font-family: var(--font-head); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.24em; }
 .topnav { display: flex; gap: 0.2rem; font-size: 0.7rem; letter-spacing: 0.08em; }
 .topnav a { padding: 0.5rem 0.75rem; border-radius: 8px; color: var(--ink-dim); transition: color 0.2s, background 0.2s, box-shadow 0.2s; }
@@ -221,7 +223,7 @@ h1, h2, h3, .capability-title { word-break: break-word; overflow-wrap: anywhere;
 .protocol-progress { height: 1px; background: var(--hair-2); position: relative; }
 .protocol-progress i { position: absolute; inset: 0 auto 0 0; background: var(--signal); transition: width 0.5s var(--ease); display: block; }
 
-/* ---------- Reference systems ---------- */
+/* ---------- Selected work ---------- */
 .bench { gap: 1rem; padding: 1.4rem; }
 .bench__title { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.05rem, 4.2vw, 1.15rem); line-height: 1.3; }
 .bench__summary { color: var(--ink-dim); font-size: 0.92rem; }
@@ -258,7 +260,7 @@ h1, h2, h3, .capability-title { word-break: break-word; overflow-wrap: anywhere;
   background: rgba(0, 0, 0, 0.35); border: 1px solid var(--hair-2); border-radius: 10px; color: var(--alabaster);
   transition: border-color 0.2s, box-shadow 0.2s; appearance: none; -webkit-appearance: none;
 }
-.field textarea { resize: vertical; min-height: 110px; }
+.field textarea { resize: vertical; min-height: 130px; }
 .field select {
   padding-right: 2.2rem; cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F4F3EE' stroke-width='1.5'/%3E%3C/svg%3E");
@@ -269,8 +271,7 @@ h1, h2, h3, .capability-title { word-break: break-word; overflow-wrap: anywhere;
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--signal); box-shadow: 0 0 0 3px rgba(255, 106, 26, 0.18); }
 .field [aria-invalid="true"] { border-color: #ff5a3c; box-shadow: 0 0 0 3px rgba(255, 90, 60, 0.18); }
 .sow-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.sow-actions .btn { flex: 1 1 150px; }
-.sow-output { font-size: 0.76rem !important; line-height: 1.6 !important; min-height: 170px; }
+.sow-actions .btn { flex: 1 1 180px; }
 
 /* ---------- Footer ---------- */
 .site-footer { position: relative; z-index: 1; border-top: 1px solid var(--hair); background: rgba(17, 18, 20, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-block: clamp(2.5rem, 6vw, 4rem) 2rem; }

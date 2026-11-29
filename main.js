@@ -22,17 +22,17 @@ const SITE = {
     heading: 'Engineered Systems. Deliberate Interfaces.',
     services: [
       {
-        id: 'SRV-01', code: 'SRV-01', name: 'WEB ENGINEERING', subtitle: 'Frontend Systems & Full-Stack Execution', scenePreset: 'engineering',
+        id: 'SRV-01', code: '01', name: 'WEB ENGINEERING', subtitle: 'Frontend Systems & Full-Stack Execution', scenePreset: 'engineering',
         summary: 'End-to-end engineering of high-throughput web applications, interactive surfaces, and resilient full-stack services built for long-term maintainability.',
         deliverables: ['Next.js App Router & TypeScript', 'WebGL / Three.js & GSAP Interactive Systems', 'API Design, Database Modeling & Edge Deployment', 'Core Web Vitals & Sub-Second Load Optimization'],
       },
       {
-        id: 'SRV-02', code: 'SRV-02', name: 'DIGITAL ARCHITECTURE', subtitle: 'System Boundaries & Cloud Infrastructure', scenePreset: 'architecture',
+        id: 'SRV-02', code: '02', name: 'DIGITAL ARCHITECTURE', subtitle: 'System Boundaries & Cloud Infrastructure', scenePreset: 'architecture',
         summary: 'Blueprint-first system design defining request routing, caching layers, security controls, and fault-isolated data flows before heavy feature expansion.',
         deliverables: ['Edge Request Topology <18ms latency', 'Rate Limit + SSL', 'RSC Streaming', '1ms Cache Layer', 'Zero-Downtime CI/CD'],
       },
       {
-        id: 'SRV-03', code: 'SRV-03', name: 'UI/UX SYSTEMS', subtitle: 'Design Tokens & Interface Precision', scenePreset: 'ux',
+        id: 'SRV-03', code: '03', name: 'UI/UX SYSTEMS', subtitle: 'Design Tokens & Interface Precision', scenePreset: 'ux',
         summary: 'Cohesive design systems and conversion-focused user journeys engineered around unmistakable hierarchy, accessibility, and reusable UI primitives.',
         deliverables: ['Deterministic 12-column grids', 'WCAG AAA monochrome contrast', 'Fluid typography', 'Interactive component libraries'],
       },
@@ -66,17 +66,17 @@ const SITE = {
     heading: 'Production Reference Systems.',
     systems: [
       {
-        id: 'ARC-01', code: 'ARC-01 / SOVEREIGN WEB INFRASTRUCTURE', title: 'Modular Enterprise Architecture & Design System',
+        id: 'ARC-01', code: 'WEB INFRASTRUCTURE', title: 'Modular Enterprise Architecture & Design System',
         summary: 'High-speed static and edge-rendered web architecture anchored by shared design tokens, strict visual discipline, and sub-second first contentful paint.',
         previewNotes: ['Deterministic token cascade across surface, ink, and hairline border layers', 'Edge-cached asset delivery with zero layout shift on initial paint', 'Modular section blocks built for rapid campaign & product evolution'],
       },
       {
-        id: 'ARC-02', code: 'ARC-02 / INTERACTIVE 3D & MOTION', title: 'Hardware-Accelerated WebGL Brand Experience',
+        id: 'ARC-02', code: 'INTERACTIVE 3D & MOTION', title: 'Hardware-Accelerated WebGL Brand Experience',
         summary: 'Spatial 3D product and brand stage engineered with adaptive pixel density, GPU-friendly geometry, and graceful fallback when hardware context is constrained.',
         previewNotes: ['Rendering quality that adapts automatically to each visitor’s device', 'Graceful fallback experience when hardware acceleration is unavailable', 'Scroll-choreographed camera framing with reduced-motion respect'],
       },
       {
-        id: 'ARC-03', code: 'ARC-03 / FULL-STACK APPLICATION SYSTEM', title: 'High-Throughput Client Portal & Workflow Engine',
+        id: 'ARC-03', code: 'FULL-STACK APPLICATIONS', title: 'High-Throughput Client Portal & Workflow Engine',
         summary: 'Transactional application architecture combining strict relational integrity, authenticated session controls, and tamper-evident operational auditing.',
         previewNotes: ['Reliable relational transactions for multi-step workflows', 'Role-based access policies with authenticated, multi-factor sessions', 'Append-only audit ledger recording state transitions and actor context'],
       },
@@ -85,23 +85,24 @@ const SITE = {
   contact: {
     heading: 'Have a serious build in mind?',
     subcopy: 'Bring the objective. We will help define the system. Every project begins with a structured discovery review and a written Statement of Work.',
-    email: 'bnavatbuilds@gmail.com',
-    whatsapp: 'https://whatsapp.com/channel/0029VbDblft0LKZFiQdXV83b',
+    email: 'bnavatops@gmail.com',
+    waBusiness: 'https://wa.me/918126452110',
     channels: [
+      { label: 'WhatsApp Business', url: 'https://wa.me/918126452110' },
       { label: 'Instagram', url: 'https://www.instagram.com/bnavat.builds?lqvp=MXZycTdrMzhxeG1oZA==' },
       { label: 'X / Twitter', url: 'https://x.com/bnavatbuilds' },
       { label: 'Threads', url: 'https://www.threads.com/@bnavat.builds' },
-      { label: 'WhatsApp', url: 'https://whatsapp.com/channel/0029VbDblft0LKZFiQdXV83b' },
+      { label: 'WhatsApp Channel', url: 'https://whatsapp.com/channel/0029VbDblft0LKZFiQdXV83b' },
     ],
   },
-  entityDisclosure: 'Entity Disclosure: BNAVAT is currently an unincorporated technology venture. Website visitors should contact bnavatbuilds@gmail.com for business and privacy enquiries. The identity of the contracting party for a project, and the rights and obligations of the parties, will be stated in the relevant signed agreement.',
+  entityDisclosure: 'Entity Disclosure: BNAVAT is currently an unincorporated technology venture. Website visitors should contact bnavatops@gmail.com for business and privacy enquiries. The identity of the contracting party for a project, and the rights and obligations of the parties, will be stated in the relevant signed agreement.',
   legal: {
     privacy: {
       title: 'Privacy Policy', updated: 'Effective 2026 // BNAVAT Governance',
       sections: [
-        { heading: '1. Scope & Contact', body: 'This Privacy Policy explains how BNAVAT handles information submitted through this website or direct correspondence. For business and privacy enquiries, contact bnavatbuilds@gmail.com.' },
-        { heading: '2. Information We Collect', body: 'When you prepare a Statement of Work (SOW) brief or reach out directly, we receive the details you choose to provide—such as your name or venture name, email address, selected service track, budget range, and project notes. We do not ask for sensitive payment card credentials inside general inquiry forms.' },
-        { heading: '3. How Information Is Used', body: 'Submitted brief details are used strictly to evaluate project fit, prepare scope discussions or written Statements of Work, and respond to requested inquiries. We do not sell personal contact lists to third-party data brokers.' },
+        { heading: '1. Scope & Contact', body: 'This Privacy Policy explains how BNAVAT handles information submitted through this website or direct correspondence. For business and privacy enquiries, contact bnavatops@gmail.com.' },
+        { heading: '2. Information We Collect', body: 'When you send an inquiry through the contact form, WhatsApp or email, we receive the details you choose to provide—such as your name or venture name, email address or phone number, the service you need, and your project details. We do not ask for sensitive payment card credentials inside general inquiry forms.' },
+        { heading: '3. How Information Is Used', body: 'Submitted inquiry details are used strictly to evaluate project fit, prepare scope discussions or written Statements of Work, and respond to requested inquiries. We do not sell personal contact lists to third-party data brokers.' },
         { heading: '4. Retention & Security', body: 'Inquiry records are retained only as long as reasonably required for project scoping, commercial follow-up, or record-keeping obligations, protected by reasonable technical and organizational safeguards.' },
       ],
     },
@@ -165,28 +166,6 @@ function toast(message) {
   el.classList.add('is-in');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
-}
-
-async function copyText(text) {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch (e) { /* fall through */ }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0;';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    ta.remove();
-    return ok;
-  } catch (e) {
-    return false;
-  }
 }
 
 function tablistKeys(container, selector) {
@@ -315,8 +294,8 @@ function initProtocol() {
   render(0);
 }
 
-/* ================= REFERENCE SYSTEMS ================= */
-function benchSvg(id) {
+/* ================= SELECTED WORK ================= */
+function benchSvg(id, label) {
   const frame = '<rect x="1" y="1" width="238" height="78" rx="6" fill="none" stroke="#5F6872" stroke-opacity=".6"/>';
   let inner = '';
   if (id === 'ARC-01') {
@@ -326,7 +305,7 @@ function benchSvg(id) {
   } else {
     inner = '<rect x="14" y="26" width="38" height="28" rx="4" fill="#121212" stroke="#5F6872"/><rect x="76" y="26" width="38" height="28" rx="4" fill="#121212" stroke="#5F6872"/><rect x="138" y="26" width="38" height="28" rx="4" fill="#121212" stroke="#5F6872"/><rect x="190" y="26" width="38" height="28" rx="4" fill="#FF6A1A"/><path d="M52 40h24M114 40h24M176 40h14" stroke="#F4F3EE" stroke-opacity=".6"/>';
   }
-  return `<svg class="bench__svg" viewBox="0 0 240 80" role="img" aria-label="${esc(id)} schematic">${frame}${inner}</svg>`;
+  return `<svg class="bench__svg" viewBox="0 0 240 80" role="img" aria-label="${esc(label)} diagram">${frame}${inner}</svg>`;
 }
 
 function initBenchmarks() {
@@ -335,73 +314,57 @@ function initBenchmarks() {
       <span class="card__code mono">${esc(s.code)}</span>
       <h3 class="bench__title">${esc(s.title)}</h3>
       <p class="bench__summary">${esc(s.summary)}</p>
-      ${benchSvg(s.id)}
+      ${benchSvg(s.id, s.code)}
       <ul class="bench__notes">${s.previewNotes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
     </article>`).join('');
 }
 
-/* ================= SOW BRIEF BUILDER ================= */
-function initSow() {
-  const form = $('#sow-form');
-  const out = $('#sow-output');
-  const nameEl = $('#sow-name');
-  const emailEl = $('#sow-email');
-  const objEl = $('#sow-objective');
-  const emailBtn = $('#sow-email-btn');
-  const waBtn = $('#sow-whatsapp-btn');
+/* ================= CONTACT FORM (WhatsApp / Email) ================= */
+function initContact() {
+  const form = $('#contact-form');
+  const nameEl = $('#cf-name');
+  const contactEl = $('#cf-contact');
+  const serviceEl = $('#cf-service');
+  const detailsEl = $('#cf-details');
+  const waBtn = $('#cf-whatsapp-btn');
+  const mailBtn = $('#cf-email-btn');
 
-  [nameEl, emailEl, objEl].forEach((el) => el.addEventListener('input', () => el.setAttribute('aria-invalid', 'false')));
+  [nameEl, contactEl, detailsEl].forEach((el) => el.addEventListener('input', () => el.setAttribute('aria-invalid', 'false')));
+
+  const isContact = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || (/^[+\d][\d\s().-]*$/.test(v) && v.replace(/\D/g, '').length >= 8);
 
   const validate = () => {
     let first = null;
     const mark = (el, ok) => { el.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !first) first = el; };
     mark(nameEl, nameEl.value.trim().length >= 2);
-    mark(emailEl, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim()));
-    mark(objEl, objEl.value.trim().length >= 10);
-    if (first) { first.focus(); toast('COMPLETE THE HIGHLIGHTED FIELDS'); return false; }
+    mark(contactEl, isContact(contactEl.value.trim()));
+    mark(detailsEl, detailsEl.value.trim().length >= 10);
+    if (first) { first.focus(); toast('PLEASE COMPLETE THE HIGHLIGHTED FIELDS'); return false; }
     return true;
   };
 
-  const build = () => [
-    'BNAVAT // STATEMENT OF WORK BRIEF',
-    '=================================',
-    'DATE: ' + new Date().toISOString().slice(0, 10),
-    'NAME / VENTURE: ' + nameEl.value.trim(),
-    'OFFICIAL EMAIL: ' + emailEl.value.trim(),
-    'PRIMARY CAPABILITY: ' + $('#sow-capability').value,
-    'ESTIMATED BUDGET: ' + $('#sow-budget').value,
+  const message = () => [
+    'Hello BNAVAT, I would like to discuss a project.',
     '',
-    'PROJECT OBJECTIVE & TIMELINE:',
-    objEl.value.trim(),
+    'Name / Venture: ' + nameEl.value.trim(),
+    'Email or Phone: ' + contactEl.value.trim(),
+    'Service Needed: ' + serviceEl.value,
     '',
-    'NOTE: Preliminary intake only. Scope, deliverables, fees and timeline are binding only upon a written, signed Statement of Work.',
+    'Project Details:',
+    detailsEl.value.trim(),
   ].join('\n');
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-    out.value = build();
-    toast('SOW BRIEF COMPILED');
-  });
+  form.addEventListener('submit', (e) => e.preventDefault());
 
-  $('#sow-copy-btn').addEventListener('click', async () => {
-    if (!validate()) return;
-    out.value = build();
-    toast((await copyText(out.value)) ? 'BRIEF COPIED TO CLIPBOARD' : 'COPY BLOCKED — SELECT THE TEXT MANUALLY');
-  });
-
-  emailBtn.addEventListener('click', (e) => {
+  waBtn.addEventListener('click', (e) => {
     if (!validate()) { e.preventDefault(); return; }
-    out.value = build();
-    const subject = 'BNAVAT SOW Brief — ' + nameEl.value.trim();
-    emailBtn.href = 'mailto:' + SITE.contact.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(out.value);
+    waBtn.href = SITE.contact.waBusiness + '?text=' + encodeURIComponent(message());
   });
 
-  waBtn.addEventListener('click', async (e) => {
+  mailBtn.addEventListener('click', (e) => {
     if (!validate()) { e.preventDefault(); return; }
-    out.value = build();
-    const ok = await copyText(out.value);
-    toast(ok ? 'BRIEF COPIED — PASTE IT INTO WHATSAPP' : 'OPENING WHATSAPP — COPY THE BRIEF MANUALLY');
+    const subject = 'BNAVAT Inquiry — ' + nameEl.value.trim();
+    mailBtn.href = 'mailto:' + SITE.contact.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message());
   });
 }
 
@@ -640,7 +603,7 @@ async function startScene() {
   safe('services', initServices);
   safe('protocol', initProtocol);
   safe('benchmarks', initBenchmarks);
-  safe('sow', initSow);
+  safe('contact', initContact);
   safe('legal', initLegal);
   safe('nav', initNav);
   safe('pointer-fx', initPointerFx);
