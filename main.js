@@ -98,7 +98,7 @@ const SITE = {
   entityDisclosure: 'Entity Disclosure: BNAVAT is currently an unincorporated technology venture. Website visitors should contact bnavatops@gmail.com for business and privacy enquiries. The identity of the contracting party for a project, and the rights and obligations of the parties, will be stated in the relevant signed agreement.',
   legal: {
     privacy: {
-      title: 'Privacy Policy', updated: 'Effective 2026 // BNAVAT Governance',
+      title: 'Privacy Policy', updated: 'Effective: 2026',
       sections: [
         { heading: '1. Scope & Contact', body: 'This Privacy Policy explains how BNAVAT handles information submitted through this website or direct correspondence. For business and privacy enquiries, contact bnavatops@gmail.com.' },
         { heading: '2. Information We Collect', body: 'When you send an inquiry through the contact form, WhatsApp or email, we receive the details you choose to provide—such as your name or venture name, email address or phone number, the service you need, and your project details. We do not ask for sensitive payment card credentials inside general inquiry forms.' },
@@ -107,7 +107,7 @@ const SITE = {
       ],
     },
     terms: {
-      title: 'Terms & Conditions', updated: 'Effective 2026 // BNAVAT Governance',
+      title: 'Terms & Conditions', updated: 'Effective: 2026',
       sections: [
         { heading: '1. Informational Purpose & Scope', body: 'Content on this site presents BNAVAT’s engineering capabilities, reference architectures, and delivery methodology for informational purposes. Binding project scope, timelines, deliverables, and fees are governed solely by a written Statement of Work (SOW) or master agreement signed by the parties.' },
         { heading: '2. Reference Benchmarks & Illustrative Specs', body: 'Reference systems and architectural topologies illustrate engineering patterns, performance targets, and system designs. Specific client metrics and SLAs apply only where expressly committed in a signed agreement.' },
@@ -116,7 +116,7 @@ const SITE = {
       ],
     },
     ip: {
-      title: 'Intellectual Property Assignment', updated: 'Effective 2026 // BNAVAT Governance',
+      title: 'Intellectual Property Assignment', updated: 'Effective: 2026',
       sections: [
         { heading: '1. Studio Brand & Site Materials', body: 'All BNAVAT marks, wordmarks, visual compositions, 3D scene implementations, documentation, and site code belong to BNAVAT or their respective licensors unless otherwise stated in writing.' },
         { heading: '2. Client Deliverables & Assignment Mechanics', body: 'For custom client engagements, ownership and assignment of bespoke deliverables are defined explicitly in the signed Statement of Work or development agreement—typically taking effect upon full payment of agreed milestones.' },
@@ -125,7 +125,7 @@ const SITE = {
       ],
     },
     cookies: {
-      title: 'Cookie Policy', updated: 'Effective 2026 // BNAVAT Governance',
+      title: 'Cookie Policy', updated: 'Effective: 2026',
       sections: [
         { heading: '1. Essential Storage & State', body: 'Essential browser storage and session state support core site functionality, such as remembering your cookie preference selection and maintaining smooth interactive navigation.' },
         { heading: '2. Optional Telemetry & Preferences', body: 'Optional telemetry or analytics storage is gated behind your preference below. You can update your selection at any time from the footer or this drawer.' },
@@ -375,10 +375,10 @@ function initLegal() {
   const body = $('#legal-drawer-body');
   const title = $('#legal-drawer-title');
   const tabs = $$('[data-legal-tab]');
-  const toggle = $('#cookie-analytics-toggle');
-  const toggleText = $('#cookie-toggle-text');
   const readout = $('#cookie-status-readout');
+  const banner = $('#cookie-consent-banner');
   const KEY = 'bnavat.telemetry';
+  const CONSENT_KEY = 'bnavat.cookie-consent';
   let current = 'privacy';
   let lastFocus = null;
   let telemetryOn = false;
@@ -386,25 +386,62 @@ function initLegal() {
   try { telemetryOn = localStorage.getItem(KEY) === 'on'; } catch (e) { /* storage unavailable */ }
 
   const paintCookie = () => {
-    toggle.checked = telemetryOn;
-    toggleText.textContent = 'OPTIONAL TELEMETRY: ' + (telemetryOn ? 'ON' : 'OFF');
-    readout.textContent = telemetryOn ? 'COOKIES: ESSENTIAL + TELEMETRY' : 'COOKIES: ESSENTIAL ONLY';
+    const toggle = $('#cookie-analytics-toggle');
+    const toggleText = $('#cookie-toggle-text');
+    if (toggle) toggle.checked = telemetryOn;
+    if (toggleText) toggleText.textContent = 'Analytics Cookies: ' + (telemetryOn ? 'On' : 'Off');
+    readout.textContent = telemetryOn ? 'COOKIES: ESSENTIAL + ANALYTICS' : 'COOKIES: ESSENTIAL ONLY';
   };
   paintCookie();
 
-  toggle.addEventListener('change', () => {
-    telemetryOn = toggle.checked;
-    try { localStorage.setItem(KEY, telemetryOn ? 'on' : 'off'); } catch (e) { /* ignore */ }
+  const saveCookieChoice = (choice) => {
+    telemetryOn = choice === 'all';
+    try {
+      localStorage.setItem(CONSENT_KEY, choice);
+      localStorage.setItem(KEY, telemetryOn ? 'on' : 'off');
+    } catch (e) { /* storage unavailable */ }
+    banner.hidden = true;
     paintCookie();
-    toast(telemetryOn ? 'OPTIONAL TELEMETRY ENABLED' : 'ESSENTIAL STORAGE ONLY');
+  };
+
+  try {
+    banner.hidden = !!localStorage.getItem(CONSENT_KEY);
+  } catch (e) {
+    banner.hidden = false;
+  }
+
+  banner.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-cookie-choice]');
+    if (button) saveCookieChoice(button.dataset.cookieChoice);
+  });
+
+  body.addEventListener('change', (e) => {
+    if (!e.target.matches('#cookie-analytics-toggle')) return;
+    telemetryOn = e.target.checked;
+    try { localStorage.setItem(KEY, telemetryOn ? 'on' : 'off'); } catch (err) { /* ignore */ }
+    paintCookie();
+    toast(telemetryOn ? 'ANALYTICS COOKIES ENABLED' : 'ESSENTIAL COOKIES ONLY');
   });
 
   const render = (key) => {
     const doc = SITE.legal[key] || SITE.legal.privacy;
     current = SITE.legal[key] ? key : 'privacy';
     title.textContent = doc.title;
-    body.innerHTML = `<p class="legal-updated mono">${esc(doc.updated)}</p>` +
-      doc.sections.map((s) => `<section class="legal-sec"><h4>${esc(s.heading)}</h4><p>${esc(s.body)}</p></section>`).join('');
+    const sections = doc.sections.map((s) => `<section class="legal-sec"><h4>${esc(s.heading)}</h4><p>${esc(s.body)}</p></section>`).join('');
+    const preferences = current === 'cookies' ? `
+      <div class="cookie-pref-box">
+        <div class="cookie-pref-box__copy">
+          <strong class="mono">COOKIE PREFERENCES</strong>
+          <p class="mono">Essential cookies stay active. You can choose whether to allow optional analytics cookies.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="cookie-analytics-toggle" />
+          <span class="switch__slider" aria-hidden="true"></span>
+          <span class="switch__label mono" id="cookie-toggle-text">Analytics Cookies: Off</span>
+        </label>
+      </div>` : '';
+    body.innerHTML = `<p class="legal-updated mono">${esc(doc.updated)}</p>` + sections + preferences;
+    paintCookie();
     body.scrollTop = 0;
     tabs.forEach((t) => {
       const on = t.dataset.legalTab === current;

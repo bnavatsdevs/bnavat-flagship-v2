@@ -290,10 +290,10 @@
     <div class="drawer-panel glass-panel" tabindex="-1">
       <div class="drawer-header">
         <div>
-          <span class="mono tag-signal">BNAVAT // GOVERNANCE &amp; LEGAL REPOSITORY</span>
+          <span class="mono tag-signal">LEGAL &amp; PRIVACY</span>
           <h3 id="legal-drawer-title" class="drawer-title">Legal Documentation</h3>
         </div>
-        <button type="button" id="legal-close-btn" class="btn btn--ghost btn--sm" aria-label="Close legal reader">CLOSE [ESC]</button>
+        <button type="button" id="legal-close-btn" class="btn btn--ghost btn--sm" aria-label="Close legal reader">Close</button>
       </div>
 
       <div class="drawer-tabs mono" role="tablist" aria-label="Legal documents">
@@ -304,20 +304,17 @@
       </div>
 
       <div id="legal-drawer-body" class="drawer-body"></div>
-
-      <div class="cookie-pref-box">
-        <div class="cookie-pref-box__copy">
-          <strong class="mono">INTERACTIVE COOKIE PREFERENCES</strong>
-          <p class="mono">Essential technical state (such as cookie preferences and interface session controls) remains active. Toggle optional analytics &amp; telemetry storage below.</p>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="cookie-analytics-toggle" />
-          <span class="switch__slider" aria-hidden="true"></span>
-          <span class="switch__label mono" id="cookie-toggle-text">OPTIONAL TELEMETRY: OFF</span>
-        </label>
-      </div>
     </div>
   </div>
+
+  <!-- First-visit cookie consent -->
+  <aside id="cookie-consent-banner" class="cookie-consent" role="region" aria-label="Cookie consent" hidden>
+    <p>We use essential cookies to keep this site fast and reliable.</p>
+    <div class="cookie-consent__actions">
+      <button type="button" class="btn btn--primary btn--sm" data-cookie-choice="all">Accept All</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-cookie-choice="essential">Essential Only</button>
+    </div>
+  </aside>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast mono" role="status" aria-live="polite" hidden></div>
