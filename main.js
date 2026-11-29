@@ -95,7 +95,7 @@ const SITE = {
       { label: 'WhatsApp Channel', url: 'https://whatsapp.com/channel/0029VbDblft0LKZFiQdXV83b' },
     ],
   },
-  entityDisclosure: 'Entity Disclosure: BNAVAT is currently an unincorporated technology venture. Website visitors should contact bnavatops@gmail.com for business and privacy enquiries. The identity of the contracting party for a project, and the rights and obligations of the parties, will be stated in the relevant signed agreement.',
+  entityDisclosure: 'BNAVAT is an independent digital architecture and web engineering studio. For client engagements, partnerships, or privacy inquiries, contact bnavatops@gmail.com. Specific deliverables, commercial terms, and intellectual property rights are governed by a mutually executed Statement of Work (SOW).',
   legal: {
     privacy: {
       title: 'Privacy Policy', updated: 'Effective: 2026',
@@ -371,12 +371,17 @@ function initContact() {
 /* ================= LEGAL DRAWER + COOKIE PREFS ================= */
 function initLegal() {
   const backdrop = $('#legal-drawer-backdrop');
-  const panel = $('.drawer-panel', backdrop);
-  const body = $('#legal-drawer-body');
-  const title = $('#legal-drawer-title');
-  const tabs = $$('[data-legal-tab]');
+  const panel = backdrop && $('.drawer-panel', backdrop);
+  const body = backdrop && $('#legal-drawer-body', backdrop);
+  const title = backdrop && $('#legal-drawer-title', backdrop);
+  const tabs = backdrop ? $$('[data-legal-tab]', backdrop) : [];
   const readout = $('#cookie-status-readout');
   const banner = $('#cookie-consent-banner');
+  if (!backdrop || !panel || !body || !title) {
+    console.error('[BNAVAT] Legal reader markup is incomplete.');
+    return;
+  }
+
   const KEY = 'bnavat.telemetry';
   const CONSENT_KEY = 'bnavat.cookie-consent';
   let current = 'privacy';
@@ -386,13 +391,12 @@ function initLegal() {
   try { telemetryOn = localStorage.getItem(KEY) === 'on'; } catch (e) { /* storage unavailable */ }
 
   const paintCookie = () => {
-    const toggle = $('#cookie-analytics-toggle');
-    const toggleText = $('#cookie-toggle-text');
+    const toggle = $('#cookie-analytics-toggle', body);
+    const toggleText = $('#cookie-toggle-text', body);
     if (toggle) toggle.checked = telemetryOn;
     if (toggleText) toggleText.textContent = 'Analytics Cookies: ' + (telemetryOn ? 'On' : 'Off');
-    readout.textContent = telemetryOn ? 'COOKIES: ESSENTIAL + ANALYTICS' : 'COOKIES: ESSENTIAL ONLY';
+    if (readout) readout.textContent = telemetryOn ? 'COOKIES: ESSENTIAL + ANALYTICS' : 'COOKIES: ESSENTIAL ONLY';
   };
-  paintCookie();
 
   const saveCookieChoice = (choice) => {
     telemetryOn = choice === 'all';
@@ -400,20 +404,21 @@ function initLegal() {
       localStorage.setItem(CONSENT_KEY, choice);
       localStorage.setItem(KEY, telemetryOn ? 'on' : 'off');
     } catch (e) { /* storage unavailable */ }
-    banner.hidden = true;
+    if (banner) banner.hidden = true;
     paintCookie();
   };
 
-  try {
-    banner.hidden = !!localStorage.getItem(CONSENT_KEY);
-  } catch (e) {
-    banner.hidden = false;
+  if (banner) {
+    try {
+      banner.hidden = !!localStorage.getItem(CONSENT_KEY);
+    } catch (e) {
+      banner.hidden = false;
+    }
+    banner.addEventListener('click', (e) => {
+      const button = e.target.closest('[data-cookie-choice]');
+      if (button) saveCookieChoice(button.dataset.cookieChoice);
+    });
   }
-
-  banner.addEventListener('click', (e) => {
-    const button = e.target.closest('[data-cookie-choice]');
-    if (button) saveCookieChoice(button.dataset.cookieChoice);
-  });
 
   body.addEventListener('change', (e) => {
     if (!e.target.matches('#cookie-analytics-toggle')) return;
@@ -427,9 +432,28 @@ function initLegal() {
     const doc = SITE.legal[key] || SITE.legal.privacy;
     current = SITE.legal[key] ? key : 'privacy';
     title.textContent = doc.title;
-    const sections = doc.sections.map((s) => `<section class="legal-sec"><h4>${esc(s.heading)}</h4><p>${esc(s.body)}</p></section>`).join('');
-    const preferences = current === 'cookies' ? `
-      <div class="cookie-pref-box">
+
+    body.replaceChildren();
+    const updated = document.createElement('p');
+    updated.className = 'legal-updated mono';
+    updated.textContent = doc.updated || 'Effective: 2026';
+    body.appendChild(updated);
+
+    (Array.isArray(doc.sections) ? doc.sections : []).forEach((section) => {
+      const article = document.createElement('section');
+      article.className = 'legal-sec';
+      const heading = document.createElement('h4');
+      heading.textContent = section.heading || '';
+      const copy = document.createElement('p');
+      copy.textContent = section.body || '';
+      article.append(heading, copy);
+      body.appendChild(article);
+    });
+
+    if (current === 'cookies') {
+      const preferences = document.createElement('div');
+      preferences.className = 'cookie-pref-box';
+      preferences.innerHTML = `
         <div class="cookie-pref-box__copy">
           <strong class="mono">COOKIE PREFERENCES</strong>
           <p class="mono">Essential cookies stay active. You can choose whether to allow optional analytics cookies.</p>
@@ -438,15 +462,19 @@ function initLegal() {
           <input type="checkbox" id="cookie-analytics-toggle" />
           <span class="switch__slider" aria-hidden="true"></span>
           <span class="switch__label mono" id="cookie-toggle-text">Analytics Cookies: Off</span>
-        </label>
-      </div>` : '';
-    body.innerHTML = `<p class="legal-updated mono">${esc(doc.updated)}</p>` + sections + preferences;
-    paintCookie();
+        </label>`;
+      body.appendChild(preferences);
+    }
+
+    body.hidden = false;
+    body.style.display = 'grid';
     body.scrollTop = 0;
-    tabs.forEach((t) => {
-      const on = t.dataset.legalTab === current;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', String(on));
+    paintCookie();
+    tabs.forEach((tab) => {
+      const active = tab.dataset.legalTab === current;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
     });
   };
 
@@ -466,27 +494,29 @@ function initLegal() {
   };
 
   document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-legal-doc]');
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+    const trigger = target.closest('[data-legal-doc]');
     if (trigger) { open(trigger.dataset.legalDoc); return; }
-    const tab = e.target.closest('[data-legal-tab]');
-    if (tab) render(tab.dataset.legalTab);
+    const tab = target.closest('[data-legal-tab]');
+    if (tab && backdrop.contains(tab)) render(tab.dataset.legalTab);
   });
-  $('#legal-close-btn').addEventListener('click', close);
+  const closeButton = $('#legal-close-btn', backdrop);
+  if (closeButton) closeButton.addEventListener('click', close);
   backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
-  tablistKeys($('.drawer-tabs'), '[data-legal-tab]');
+  tablistKeys($('.drawer-tabs', backdrop), '[data-legal-tab]');
 
   document.addEventListener('keydown', (e) => {
     if (backdrop.hidden) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
     if (e.key !== 'Tab') return;
-    const f = $$('button, input, [href], [tabindex]:not([tabindex="-1"])', panel).filter((el) => !el.disabled && el.offsetParent !== null);
-    if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
+    const focusable = $$('button, input, [href], [tabindex]:not([tabindex="-1"])', panel).filter((el) => !el.disabled && el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
     if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 }
-
 /* ================= NAV, SCROLL SPY, REVEAL, POINTER FX ================= */
 function initNav() {
   const toggle = $('#nav-toggle');

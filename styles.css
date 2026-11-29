@@ -374,7 +374,7 @@ h1, h2, h3, .capability-title { word-break: break-word; overflow-wrap: anywhere;
 .drawer-panel { box-sizing: border-box; min-height: 0; }
 .drawer-header,
 .drawer-tabs { flex: 0 0 auto; }
-.drawer-body { flex: 1 1 0; min-height: 0; max-height: 100%; }
+.drawer-body { flex: 1 1 auto; min-height: 160px; max-height: none; overflow-y: auto; display: grid; align-content: start; visibility: visible; opacity: 1; }
 .cookie-pref-box { flex: 0 0 auto; }
 
 .cookie-consent {
@@ -405,3 +405,24 @@ h1, h2, h3, .capability-title { word-break: break-word; overflow-wrap: anywhere;
   .cookie-consent__actions { width: 100%; }
   .cookie-consent__actions .btn { flex: 1; }
 }
+
+
+/* Ensure legal document copy remains visible and scrollable in the drawer. */
+#legal-drawer-backdrop:not([hidden]) #legal-drawer-body {
+  display: grid !important;
+  flex: 1 1 auto;
+  min-height: 160px;
+  max-height: none;
+  overflow-y: auto;
+  visibility: visible;
+  opacity: 1;
+}
+#legal-drawer-body > .legal-updated,
+#legal-drawer-body > .legal-sec,
+#legal-drawer-body > .cookie-pref-box {
+  display: block;
+  position: relative;
+  visibility: visible;
+  opacity: 1;
+}
+#legal-drawer-body > .cookie-pref-box { display: flex; }
