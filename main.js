@@ -6,12 +6,6 @@ const SITE = {
     eyebrow: 'DIGITAL ARCHITECTURE. WEB ENGINEERING. INTERFACE SYSTEMS.',
     headline: 'We engineer what the internet runs on.',
     subcopy: 'High-performance websites, scalable web applications and digital systems—engineered with precision, designed with intent, and built to move businesses forward.',
-    telemetry: [
-      { label: 'EDGE TOPOLOGY', value: '< 18ms P99' },
-      { label: 'FRAME BUDGET', value: '60 FPS TARGET' },
-      { label: 'DPR CLAMP', value: '[1.0, 1.5]' },
-      { label: 'VERIFICATION', value: '6-GATE PROTOCOL' },
-    ],
   },
   manifesto: {
     heading: 'Less noise. More architecture.',
@@ -31,19 +25,16 @@ const SITE = {
         id: 'SRV-01', code: 'SRV-01', name: 'WEB ENGINEERING', subtitle: 'Frontend Systems & Full-Stack Execution', scenePreset: 'engineering',
         summary: 'End-to-end engineering of high-throughput web applications, interactive surfaces, and resilient full-stack services built for long-term maintainability.',
         deliverables: ['Next.js App Router & TypeScript', 'WebGL / Three.js & GSAP Interactive Systems', 'API Design, Database Modeling & Edge Deployment', 'Core Web Vitals & Sub-Second Load Optimization'],
-        metrics: [{ key: 'TARGET FCP', val: '< 0.80s' }, { key: 'TYPE SAFETY', val: 'STRICT TS' }, { key: 'RELEASE CADENCE', val: 'ATOMIC CI/CD' }],
       },
       {
         id: 'SRV-02', code: 'SRV-02', name: 'DIGITAL ARCHITECTURE', subtitle: 'System Boundaries & Cloud Infrastructure', scenePreset: 'architecture',
         summary: 'Blueprint-first system design defining request routing, caching layers, security controls, and fault-isolated data flows before heavy feature expansion.',
         deliverables: ['Edge Request Topology <18ms latency', 'Rate Limit + SSL', 'RSC Streaming', '1ms Cache Layer', 'Zero-Downtime CI/CD'],
-        metrics: [{ key: 'EDGE LATENCY', val: '<18ms' }, { key: 'CACHE HIT', val: '1ms LAYER' }, { key: 'UPTIME POSTURE', val: 'ZERO-DOWNTIME' }],
       },
       {
         id: 'SRV-03', code: 'SRV-03', name: 'UI/UX SYSTEMS', subtitle: 'Design Tokens & Interface Precision', scenePreset: 'ux',
         summary: 'Cohesive design systems and conversion-focused user journeys engineered around unmistakable hierarchy, accessibility, and reusable UI primitives.',
         deliverables: ['Deterministic 12-column grids', 'WCAG AAA monochrome contrast', 'Fluid typography', 'Interactive component libraries'],
-        metrics: [{ key: 'GRID SYSTEM', val: '12-COL LOCK' }, { key: 'CONTRAST', val: 'WCAG AAA' }, { key: 'TOKEN SYNC', val: '1:1 CODE' }],
       },
     ],
     techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Three.js / R3F', 'GSAP', 'PostgreSQL', 'Supabase', 'Vercel', 'Figma'],
@@ -77,35 +68,17 @@ const SITE = {
       {
         id: 'ARC-01', code: 'ARC-01 / SOVEREIGN WEB INFRASTRUCTURE', title: 'Modular Enterprise Architecture & Design System',
         summary: 'High-speed static and edge-rendered web architecture anchored by shared design tokens, strict visual discipline, and sub-second first contentful paint.',
-        highlightMetric: 'FCP: 0.62s', tokens: ['#121212', '#F4F3EE', '#5F6872'],
         previewNotes: ['Deterministic token cascade across surface, ink, and hairline border layers', 'Edge-cached asset delivery with zero layout shift on initial paint', 'Modular section blocks built for rapid campaign & product evolution'],
-        topologyJson: {
-          systemId: 'ARC-01', classification: 'SOVEREIGN_WEB_INFRASTRUCTURE',
-          metrics: { fcp: '0.62s', layoutShift: '0.00 CLS' },
-          designTokens: { surface: '#121212', ink: '#F4F3EE', mutedAxis: '#5F6872', signalAccent: '#FF6A1A' },
-          pipeline: ['Edge CDN PoP', 'Tokenized Design System', 'Static + Streaming Hydration'],
-        },
       },
       {
         id: 'ARC-02', code: 'ARC-02 / INTERACTIVE 3D & MOTION', title: 'Hardware-Accelerated WebGL Brand Experience',
         summary: 'Spatial 3D product and brand stage engineered with adaptive pixel density, GPU-friendly geometry, and graceful fallback when hardware context is constrained.',
-        highlightMetric: '60 FPS LOCKED', tokens: ['#111214', '#FF6A1A', '#F4F3EE'],
-        previewNotes: ['Adaptive DPR cap [1, 1.5] paired with automatic device quality scaling', 'Graceful webglcontextlost handler and static SVG/UI fallback state', 'Scroll-choreographed camera framing with reduced-motion respect'],
-        topologyJson: {
-          systemId: 'ARC-02', classification: 'INTERACTIVE_3D_AND_MOTION', frameTarget: '60 FPS LOCKED',
-          rendererConfig: { dprClamp: [1, 1.5], qualityTiers: ['low', 'balanced', 'high'], contextLossRecovery: true, staticFallback: 'inline-svg-and-state-panel' },
-          motionRules: { respectsReducedMotion: true, pausesOnHiddenTab: true },
-        },
+        previewNotes: ['Rendering quality that adapts automatically to each visitor’s device', 'Graceful fallback experience when hardware acceleration is unavailable', 'Scroll-choreographed camera framing with reduced-motion respect'],
       },
       {
         id: 'ARC-03', code: 'ARC-03 / FULL-STACK APPLICATION SYSTEM', title: 'High-Throughput Client Portal & Workflow Engine',
         summary: 'Transactional application architecture combining strict relational integrity, authenticated session controls, and tamper-evident operational auditing.',
-        highlightMetric: 'ZERO_TRUST_PORTAL // RLS + AUDIT LEDGER', tokens: ['#121212', '#5F6872', '#FF6A1A'],
-        previewNotes: ['ACID-compliant relational transactions for multi-step workflows', 'Row-level security (RLS) policies with JWT + MFA session enforcement', 'Append-only audit ledger recording state transitions and actor context'],
-        topologyJson: {
-          systemId: 'ARC-03', classification: 'FULL_STACK_APPLICATION_SYSTEM', securityProfile: 'ZERO_TRUST_PORTAL // RLS + AUDIT LEDGER',
-          dataIntegrity: 'ACID compliant', identityAndAccess: ['JWT', 'MFA', 'Row-Level Security (RLS)'], observability: 'immutable audit log',
-        },
+        previewNotes: ['Reliable relational transactions for multi-step workflows', 'Role-based access policies with authenticated, multi-factor sessions', 'Append-only audit ledger recording state transitions and actor context'],
       },
     ],
   },
@@ -252,8 +225,6 @@ function hydrateHero() {
   $('#hero-eyebrow').textContent = SITE.hero.eyebrow;
   $('#hero-headline').innerHTML = esc(SITE.hero.headline).replace('internet', '<span class="accent">internet</span>');
   $('#hero-subcopy').textContent = SITE.hero.subcopy;
-  $('#hero-telemetry-list').innerHTML = SITE.hero.telemetry
-    .map((t) => `<div class="telemetry-row"><dt>${esc(t.label)}</dt><dd>${esc(t.value)}</dd></div>`).join('');
 }
 
 function hydrateManifesto() {
@@ -300,14 +271,11 @@ function initServices() {
     panel.innerHTML = `<div class="service-detail__inner">
       <div class="service-detail__head">
         <span class="mono tag-signal">${esc(s.code)}</span>
-        <h3>${esc(s.name)}</h3>
+        <h3 class="capability-title">${esc(s.name)}</h3>
         <p class="service-detail__sub mono">${esc(s.subtitle)}</p>
       </div>
       <p class="service-detail__summary">${esc(s.summary)}</p>
-      <div class="service-detail__cols">
-        <div><h4 class="label mono">DELIVERABLES</h4><ul class="check-list">${s.deliverables.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>
-        <div><h4 class="label mono">PERFORMANCE METRICS</h4><dl class="metric-list mono">${s.metrics.map((m) => `<div><dt>${esc(m.key)}</dt><dd>${esc(m.val)}</dd></div>`).join('')}</dl></div>
-      </div>
+      <div><h4 class="label mono">DELIVERABLES</h4><ul class="check-list check-list--2">${s.deliverables.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>
     </div>`;
     activePreset = s.scenePreset;
     if (sceneApi) sceneApi.setPreset(activePreset);
@@ -347,16 +315,7 @@ function initProtocol() {
   render(0);
 }
 
-/* ================= BENCHMARKS ================= */
-function jsonHighlight(obj) {
-  const raw = JSON.stringify(obj, null, 2);
-  return raw.replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?)/g, (m, str, colon, bool, num) => {
-    if (str) return colon ? `<span class="j-key">${esc(str)}</span>${colon}` : `<span class="j-str">${esc(str)}</span>`;
-    if (bool || num) return `<span class="j-num">${m}</span>`;
-    return m;
-  });
-}
-
+/* ================= REFERENCE SYSTEMS ================= */
 function benchSvg(id) {
   const frame = '<rect x="1" y="1" width="238" height="78" rx="6" fill="none" stroke="#5F6872" stroke-opacity=".6"/>';
   let inner = '';
@@ -371,43 +330,14 @@ function benchSvg(id) {
 }
 
 function initBenchmarks() {
-  const grid = $('#benchmarks-grid');
-  grid.innerHTML = SITE.benchmarks.systems.map((s, i) => `
+  $('#benchmarks-grid').innerHTML = SITE.benchmarks.systems.map((s, i) => `
     <article class="card bench glass-panel spotlight-card reveal" data-spotlight data-bench="${esc(s.id)}" style="--d:${(i * 0.08).toFixed(2)}s">
-      <div class="bench__head">
-        <span class="card__code mono">${esc(s.code)}</span>
-        <div class="seg" role="tablist" aria-label="${esc(s.id)} view mode">
-          <button type="button" role="tab" class="seg__btn is-active" data-view="visual" aria-selected="true">VISUAL</button>
-          <button type="button" role="tab" class="seg__btn" data-view="json" aria-selected="false" tabindex="-1">JSON TOPOLOGY SPEC</button>
-        </div>
-      </div>
+      <span class="card__code mono">${esc(s.code)}</span>
       <h3 class="bench__title">${esc(s.title)}</h3>
       <p class="bench__summary">${esc(s.summary)}</p>
-      <div class="bench__view" data-pane="visual">
-        <div class="bench__metric">${esc(s.highlightMetric)}</div>
-        ${benchSvg(s.id)}
-        <div class="swatches mono">${s.tokens.map((t) => `<span class="swatch"><i style="background:${esc(t)}"></i>${esc(t)}</span>`).join('')}</div>
-        <ul class="bench__notes">${s.previewNotes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
-      </div>
-      <div class="bench__view" data-pane="json" hidden>
-        <pre class="json" tabindex="0" aria-label="${esc(s.id)} topology specification"><code>${jsonHighlight(s.topologyJson)}</code></pre>
-      </div>
+      ${benchSvg(s.id)}
+      <ul class="bench__notes">${s.previewNotes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
     </article>`).join('');
-
-  grid.addEventListener('click', (e) => {
-    const btn = e.target.closest('.seg__btn');
-    if (!btn) return;
-    const card = btn.closest('.bench');
-    const view = btn.dataset.view;
-    $$('.seg__btn', card).forEach((b) => {
-      const on = b === btn;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-selected', String(on));
-      b.tabIndex = on ? 0 : -1;
-    });
-    $$('.bench__view', card).forEach((p) => { p.hidden = p.dataset.pane !== view; });
-  });
-  $$('.seg', grid).forEach((seg) => tablistKeys(seg, '.seg__btn'));
 }
 
 /* ================= SOW BRIEF BUILDER ================= */
@@ -447,30 +377,24 @@ function initSow() {
     'NOTE: Preliminary intake only. Scope, deliverables, fees and timeline are binding only upon a written, signed Statement of Work.',
   ].join('\n');
 
-  const syncEmailHref = (brief) => {
-    const subject = 'BNAVAT SOW Brief — ' + nameEl.value.trim();
-    emailBtn.href = 'mailto:' + SITE.contact.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(brief);
-  };
-
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!validate()) return;
     out.value = build();
-    syncEmailHref(out.value);
     toast('SOW BRIEF COMPILED');
   });
 
   $('#sow-copy-btn').addEventListener('click', async () => {
     if (!validate()) return;
     out.value = build();
-    syncEmailHref(out.value);
     toast((await copyText(out.value)) ? 'BRIEF COPIED TO CLIPBOARD' : 'COPY BLOCKED — SELECT THE TEXT MANUALLY');
   });
 
   emailBtn.addEventListener('click', (e) => {
     if (!validate()) { e.preventDefault(); return; }
     out.value = build();
-    syncEmailHref(out.value);
+    const subject = 'BNAVAT SOW Brief — ' + nameEl.value.trim();
+    emailBtn.href = 'mailto:' + SITE.contact.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(out.value);
   });
 
   waBtn.addEventListener('click', async (e) => {
@@ -666,8 +590,6 @@ function setFallback(on, reason) {
   }
 }
 function onTier(t) {
-  const label = $('#telemetry-quality-label');
-  if (label) label.textContent = 'AUTO // ' + String(t).toUpperCase();
   boot.tier(t);
 }
 function freshCanvas() {
