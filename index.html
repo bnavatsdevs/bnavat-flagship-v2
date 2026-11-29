@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#111214" />
   <meta name="color-scheme" content="dark" />
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' rx='15' fill='%2318191C' stroke='%23303843' stroke-width='2'/%3E%3Cpath d='M16 13h15.5c5.8 0 9.5 3.1 9.5 7.8 0 3.7-2.2 6.2-5.7 7.3L22 33.5v-6.6l9.2-3c1.6-.5 2.4-1.4 2.4-2.6 0-1.5-1.1-2.4-3.2-2.4H22V50h-6V13z' fill='%23F4F3EE'/%3E%3Cpath d='M27 34h8.4c5 0 8.1 2.9 8.1 7.2 0 4.5-3.4 7.8-8.6 7.8H27V34z' fill='%235F6872'/%3E%3Cpath d='M33 38.5l6 2.4-2.6 5.6-3.4-1.6z' fill='%2318191C'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="./logo-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -53,13 +53,7 @@
   <header class="topbar">
     <div class="container topbar__inner">
       <a href="#top" class="brand-lockup" aria-label="BNAVAT Home">
-        <svg class="brand-lockup__badge" viewBox="0 0 64 64" width="34" height="34" role="img" aria-label="BNAVAT monogram">
-          <rect x="1" y="1" width="62" height="62" rx="15" fill="#18191C" stroke="#303843" stroke-width="2" />
-          <path d="M16 13h15.5c5.8 0 9.5 3.1 9.5 7.8 0 3.7-2.2 6.2-5.7 7.3L22 33.5v-6.6l9.2-3c1.6-.5 2.4-1.4 2.4-2.6 0-1.5-1.1-2.4-3.2-2.4H22V50h-6V13z" fill="#F4F3EE" />
-          <path d="M27 34h8.4c5 0 8.1 2.9 8.1 7.2 0 4.5-3.4 7.8-8.6 7.8H27V34z" fill="#5F6872" />
-          <path d="M33 38.5l6 2.4-2.6 5.6-3.4-1.6z" fill="#18191C" />
-        </svg>
-        <span class="brand-lockup__wordmark">BNAVAT</span>
+        <img src="./logo-horizontal-dark.png" alt="BNAVAT" class="brand-logo-img" />
       </a>
 
       <nav id="primary-nav" class="topnav mono" aria-label="Primary Navigation">
@@ -221,24 +215,7 @@
             </div>
 
             <div class="brand-assets-preview">
-              <div class="asset-thumb asset-thumb--dark" aria-label="BNAVAT mark on dark">
-                <svg viewBox="0 0 230 64" width="100%" height="52" role="img" aria-label="BNAVAT mark on dark">
-                  <rect x="1" y="1" width="62" height="62" rx="15" fill="#18191C" stroke="#303843" stroke-width="2" />
-                  <path d="M16 13h15.5c5.8 0 9.5 3.1 9.5 7.8 0 3.7-2.2 6.2-5.7 7.3L22 33.5v-6.6l9.2-3c1.6-.5 2.4-1.4 2.4-2.6 0-1.5-1.1-2.4-3.2-2.4H22V50h-6V13z" fill="#F4F3EE" />
-                  <path d="M27 34h8.4c5 0 8.1 2.9 8.1 7.2 0 4.5-3.4 7.8-8.6 7.8H27V34z" fill="#5F6872" />
-                  <path d="M33 38.5l6 2.4-2.6 5.6-3.4-1.6z" fill="#18191C" />
-                  <text x="78" y="41" fill="#F4F3EE" font-family="'Space Grotesk', 'Syne', sans-serif" font-weight="700" font-size="24" letter-spacing="5">BNAVAT</text>
-                </svg>
-              </div>
-              <div class="asset-thumb asset-thumb--light" aria-label="BNAVAT mark on light">
-                <svg viewBox="0 0 230 64" width="100%" height="52" role="img" aria-label="BNAVAT mark on light">
-                  <rect x="1" y="1" width="62" height="62" rx="15" fill="#18191C" stroke="#303843" stroke-width="2" />
-                  <path d="M16 13h15.5c5.8 0 9.5 3.1 9.5 7.8 0 3.7-2.2 6.2-5.7 7.3L22 33.5v-6.6l9.2-3c1.6-.5 2.4-1.4 2.4-2.6 0-1.5-1.1-2.4-3.2-2.4H22V50h-6V13z" fill="#F4F3EE" />
-                  <path d="M27 34h8.4c5 0 8.1 2.9 8.1 7.2 0 4.5-3.4 7.8-8.6 7.8H27V34z" fill="#5F6872" />
-                  <path d="M33 38.5l6 2.4-2.6 5.6-3.4-1.6z" fill="#18191C" />
-                  <text x="78" y="41" fill="#18191C" font-family="'Space Grotesk', 'Syne', sans-serif" font-weight="700" font-size="24" letter-spacing="5">BNAVAT</text>
-                </svg>
-              </div>
+              <div class="asset-thumb asset-thumb--dark" aria-label="BNAVAT mark on dark">\n                <img src="./logo-horizontal-dark.png" alt="BNAVAT Dark Lockup" class="brand-card-img" />\n              </div>\n              <div class="asset-thumb asset-thumb--light" aria-label="BNAVAT mark on light">\n                <img src="./logo-horizontal-light.png" alt="BNAVAT Light Lockup" class="brand-card-img" />\n              </div>
             </div>
           </div>
 
@@ -289,13 +266,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <div class="brand-lockup">
-            <svg class="brand-lockup__badge" viewBox="0 0 64 64" width="30" height="30" role="img" aria-label="BNAVAT monogram">
-              <rect x="1" y="1" width="62" height="62" rx="15" fill="#18191C" stroke="#303843" stroke-width="2" />
-              <path d="M16 13h15.5c5.8 0 9.5 3.1 9.5 7.8 0 3.7-2.2 6.2-5.7 7.3L22 33.5v-6.6l9.2-3c1.6-.5 2.4-1.4 2.4-2.6 0-1.5-1.1-2.4-3.2-2.4H22V50h-6V13z" fill="#F4F3EE" />
-              <path d="M27 34h8.4c5 0 8.1 2.9 8.1 7.2 0 4.5-3.4 7.8-8.6 7.8H27V34z" fill="#5F6872" />
-              <path d="M33 38.5l6 2.4-2.6 5.6-3.4-1.6z" fill="#18191C" />
-            </svg>
-            <span class="brand-lockup__wordmark">BNAVAT</span>
+            <img src="./logo-horizontal-dark.png" alt="BNAVAT" class="brand-logo-img" />
           </div>
           <p class="footer-tagline mono">DIGITAL ARCHITECTURE. WEB ENGINEERING. INTERFACE SYSTEMS.</p>
         </div>
