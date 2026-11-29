@@ -22,23 +22,21 @@ const SITE = {
     heading: 'Engineered Systems. Deliberate Interfaces.',
     services: [
       {
-        id: 'SRV-01', code: '01', name: 'WEB ENGINEERING', subtitle: 'Frontend Systems & Full-Stack Execution', scenePreset: 'engineering',
+        id: 'SRV-01', code: '01', name: 'WEB ENGINEERING', scenePreset: 'engineering',
         summary: 'End-to-end engineering of high-throughput web applications, interactive surfaces, and resilient full-stack services built for long-term maintainability.',
-        deliverables: ['Next.js App Router & TypeScript', 'WebGL / Three.js & GSAP Interactive Systems', 'API Design, Database Modeling & Edge Deployment', 'Core Web Vitals & Sub-Second Load Optimization'],
+        deliverables: ['Custom high-speed websites & web applications', 'Interactive 3D & smooth motion experiences', 'Secure backend APIs, databases & cloud deployment', 'Fast loading speeds & mobile-first optimization'],
       },
       {
-        id: 'SRV-02', code: '02', name: 'DIGITAL ARCHITECTURE', subtitle: 'System Boundaries & Cloud Infrastructure', scenePreset: 'architecture',
+        id: 'SRV-02', code: '02', name: 'DIGITAL ARCHITECTURE', scenePreset: 'architecture',
         summary: 'Blueprint-first system design defining request routing, caching layers, security controls, and fault-isolated data flows before heavy feature expansion.',
-        deliverables: ['Edge Request Topology <18ms latency', 'Rate Limit + SSL', 'RSC Streaming', '1ms Cache Layer', 'Zero-Downtime CI/CD'],
+        deliverables: ['Scalable system planning & cloud infrastructure', 'Enterprise-grade security, SSL & data protection', 'High-availability caching & fast global delivery', 'Automated backups & zero-downtime updates'],
       },
       {
-        id: 'SRV-03', code: '03', name: 'UI/UX SYSTEMS', subtitle: 'Design Tokens & Interface Precision', scenePreset: 'ux',
+        id: 'SRV-03', code: '03', name: 'UI/UX SYSTEMS', scenePreset: 'ux',
         summary: 'Cohesive design systems and conversion-focused user journeys engineered around unmistakable hierarchy, accessibility, and reusable UI primitives.',
-        deliverables: ['Deterministic 12-column grids', 'WCAG AAA monochrome contrast', 'Fluid typography', 'Interactive component libraries'],
+        deliverables: ['Clean, conversion-focused interface design', 'Consistent brand design systems & typography', 'Accessible, responsive layouts for every screen size', 'Reusable component libraries for future growth'],
       },
     ],
-    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Three.js / R3F', 'GSAP', 'PostgreSQL', 'Supabase', 'Vercel', 'Figma'],
-    stackNote: 'The final stack is selected per project; tools are defined in the signed Statement of Work.',
   },
   standard: {
     heading: 'A build is not finished when it looks finished.',
@@ -215,8 +213,6 @@ function hydrateManifesto() {
 
 function hydrateCapabilitiesStatic() {
   $('#capabilities-heading').textContent = SITE.capabilities.heading;
-  $('#tech-chips').innerHTML = SITE.capabilities.techStack.map((t) => `<span class="chip mono">${esc(t)}</span>`).join('');
-  $('#tech-matrix-note').textContent = SITE.capabilities.stackNote;
 }
 
 function hydrateStandards() {
@@ -251,10 +247,9 @@ function initServices() {
       <div class="service-detail__head">
         <span class="mono tag-signal">${esc(s.code)}</span>
         <h3 class="capability-title">${esc(s.name)}</h3>
-        <p class="service-detail__sub mono">${esc(s.subtitle)}</p>
       </div>
       <p class="service-detail__summary">${esc(s.summary)}</p>
-      <div><h4 class="label mono">DELIVERABLES</h4><ul class="check-list check-list--2">${s.deliverables.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></div>
+      <ul class="check-list check-list--2">${s.deliverables.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
     </div>`;
     activePreset = s.scenePreset;
     if (sceneApi) sceneApi.setPreset(activePreset);

@@ -192,18 +192,12 @@ h1, h2, h3, .capability-title { word-break: break-word; overflow-wrap: anywhere;
 .service-detail { padding: clamp(1.3rem, 3vw, 2.2rem); min-width: 0; }
 .service-detail__inner { display: grid; gap: 1.4rem; animation: fadeUp 0.45s var(--ease); }
 .capability-title { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.25rem, 5vw, 2rem); line-height: 1.15; margin-top: 0.4rem; }
-.service-detail__sub { font-size: 0.74rem; letter-spacing: 0.08em; color: var(--slate-lt); margin-top: 0.4rem; }
 .service-detail__summary { color: var(--ink-dim); font-size: 1.02rem; max-width: 46rem; }
 .label { font-size: 0.68rem; letter-spacing: 0.16em; color: var(--slate-lt); margin-bottom: 0.8rem; font-weight: 500; }
 .check-list { display: grid; gap: 0.55rem; }
 .check-list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 1.4rem; }
 .check-list li { position: relative; padding-left: 1.4rem; color: var(--alabaster); font-size: 0.94rem; }
 .check-list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; background: var(--signal); }
-.tech-matrix { margin-top: 1rem; padding: 1.4rem; }
-.tech-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.chip { padding: 0.45rem 0.8rem; border: 1px solid var(--hair-2); border-radius: 999px; font-size: 0.74rem; background: rgba(244, 243, 238, 0.04); transition: border-color 0.2s, color 0.2s; }
-.chip:hover { border-color: var(--signal); color: var(--signal); }
-.tech-matrix__note { margin-top: 1rem; font-size: 0.74rem; color: var(--slate-lt); line-height: 1.7; }
 
 /* ---------- Protocol ---------- */
 .protocol-shell { padding: clamp(1.1rem, 3vw, 2rem); display: grid; gap: 1.6rem; }
