@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BNAVAT | Review & Sign Document</title>
+  <style>
+    :root {
+      --bg: #0D0D0D;
+      --card: #111214;
+      --text: #F4F2EE;
+      --muted: #9A9EA6;
+      --accent: #FF6A1A;
+      --border: #303843;
+    }
+    * { box-sizing: border-box; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; padding: 24px;
+      background: var(--bg); color: var(--text);
+      display: flex; justify-content: center; align-items: flex-start; min-height: 100vh;
+    }
+    .container {
+      width: 100%; max-width: 680px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px;
+    }
+    .brand { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+    h1 { margin: 0 0 16px; font-size: 24px; }
+    .meta {
+      background: #181A1E; border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px; margin-bottom: 20px; font-size: 14px; line-height: 1.6;
+    }
+    .meta span { color: var(--muted); }
+    .doc-box {
+      background: #181A1E; border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px; margin-bottom: 20px; font-size: 13px; color: var(--muted);
+    }
+    label.block { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    canvas {
+      width: 100%; height: 180px; background: #F4F2EE;
+      border-radius: 8px; touch-action: none; cursor: crosshair;
+    }
+    .actions { display: flex; gap: 10px; margin-top: 8px; margin-bottom: 18px; }
+    button.secondary {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border); padding: 8px 14px; border-radius: 6px; cursor: pointer;
+    }
+    .consent {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 13px; color: var(--muted); margin-bottom: 20px;
+    }
+    button.primary {
+      width: 100%; background: var(--accent); color: #0D0D0D;
+      border: none; padding: 14px; font-size: 15px; font-weight: 700;
+      border-radius: 8px; cursor: pointer;
+    }
+    button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status { margin-top: 14px; font-size: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">BNAVAT EXECUTION DESK</div>
+    <h1 id="docTitle">Document Review & Signature</h1>
+
+    <div class="meta">
+      <div><span>Signer:</span> <strong id="signerName">-</strong></div>
+      <div><span>Email:</span> <strong id="signerEmail">-</strong></div>
+      <div><span>Role:</span> <strong id="signerRole">-</strong></div>
+      <div><span>Document Hash (SHA-256):</span> <strong id="docHash">-</strong></div>
+    </div>
+
+    <div class="doc-box" id="docLinkBox">
+      Document preview link not provided. Contact bnavatexecution@gmail.com if needed.
+    </div>
+
+    <label class="block">Draw your signature below:</label>
+    <canvas id="sigPad" width="620" height="180"></canvas>
+    <div class="actions">
+      <button type="button" class="secondary" id="clearBtn">Clear Signature</button>
+    </div>
+
+    <label class="consent">
+      <input type="checkbox" id="consentCheck" />
+      <span>I confirm that I have reviewed this document and consent to signing it electronically under applicable digital execution & DPDP norms.</span>
+    </label>
+
+    <button type="button" class="primary" id="submitBtn">Sign & Submit Document</button>
+    <div class="status" id="statusMsg"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const docName = params.get('doc') || 'BNAVAT Document';
+    const signerName = params.get('name') || 'Signatory';
+    const signerEmail = params.get('email') || '';
+    const signerRole = params.get('role') || '';
+    const docHash = params.get('hash') || 'N/A';
+    const docUrl = params.get('url') || '';
+
+    document.getElementById('docTitle').textContent = docName;
+    document.getElementById('signerName').textContent = signerName;
+    document.getElementById('signerEmail').textContent = signerEmail;
+    document.getElementById('signerRole').textContent = signerRole;
+    document.getElementById('docHash').textContent = docHash;
+
+    if (docUrl) {
+      document.getElementById('docLinkBox').innerHTML =
+        `<a href="${docUrl}" target="_blank" style="color:#FF6A1A;text-decoration:none;font-weight:600;">Open Full Document in New Tab →</a>`;
+    }
+
+    // Replace this with your live n8n Webhook URL
+    const N8N_WEBHOOK_URL = 'YOUR_N8N_SIGNATURE_WEBHOOK_URL';
+
+    const canvas = document.getElementById('sigPad');
+    const ctx = canvas.getContext('2d');
+    ctx.strokeStyle = '#0D0D0D';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    let drawing = false;
+    let hasSigned = false;
+
+    const getPos = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return {
+        x: (t.clientX - rect.left) * (canvas.width / rect.width),
+        y: (t.clientY - rect.top) * (canvas.height / rect.height)
+      };
+    };
+
+    const start = (e) => {
+      drawing = true;
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      e.preventDefault();
+    };
+    const move = (e) => {
+      if (!drawing) return;
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      hasSigned = true;
+      e.preventDefault();
+    };
+    const end = () => { drawing = false; };
+
+    canvas.addEventListener('mousedown', start);
+    canvas.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', end);
+    canvas.addEventListener('touchstart', start, { passive: false });
+    canvas.addEventListener('touchmove', move, { passive: false });
+    window.addEventListener('touchend', end);
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasSigned = false;
+    });
+
+    document.getElementById('submitBtn').addEventListener('click', async () => {
+      const status = document.getElementById('statusMsg');
+      const consent = document.getElementById('consentCheck').checked;
+      if (!hasSigned) {
+        status.style.color = '#FF6A1A';
+        status.textContent = 'Please draw your signature first.';
+        return;
+      }
+      if (!consent) {
+        status.style.color = '#FF6A1A';
+        status.textContent = 'Please check the consent box to proceed.';
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      status.style.color = '#F4F2EE';
+      status.textContent = 'Submitting signature...';
+
+      try {
+        const res = await fetch(N8N_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            doc_name: docName,
+            signer_name: signerName,
+            signer_email: signerEmail,
+            signer_role: signerRole,
+            doc_hash: docHash,
+            signature_data_url: canvas.toDataURL('image/png'),
+            signed_at: new Date().toISOString(),
+            user_agent: navigator.userAgent
+          })
+        });
+        if (!res.ok) throw new Error('Webhook failed');
+        status.style.color = '#4ADE80';
+        status.textContent = 'Signed & submitted successfully. You can close this window.';
+      } catch (err) {
+        status.style.color = '#F87171';
+        status.textContent = 'Could not submit signature. Please try again.';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
