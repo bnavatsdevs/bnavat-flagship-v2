@@ -24,11 +24,5 @@
         }
       ]
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/sign.html",
-      "destination": "/public/sign.html"
-    }
   ]
 }
